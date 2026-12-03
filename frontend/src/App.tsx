@@ -1,17 +1,19 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { useAuth } from "./auth";
 import { Cargando } from "./ui";
 import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import Agenda from "./pages/Agenda";
-import { PacientesLista, PacienteForm, PacienteDetalle } from "./pages/Pacientes";
-import Ventas from "./pages/Ventas";
-import Informes from "./pages/Informes";
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Agenda = lazy(() => import("./pages/Agenda"));
+const PacientesLista = lazy(() => import("./pages/Pacientes").then((m) => ({ default: m.PacientesLista })));
+const PacienteForm = lazy(() => import("./pages/Pacientes").then((m) => ({ default: m.PacienteForm })));
+const PacienteDetalle = lazy(() => import("./pages/Pacientes").then((m) => ({ default: m.PacienteDetalle })));
+const Ventas = lazy(() => import("./pages/Ventas"));
+const Informes = lazy(() => import("./pages/Informes"));
 import { CambiarClave } from "./pages/Cuenta";
 import { BuscadorGlobal } from "./forms";
-import Seguimiento from "./pages/Seguimiento";
-import Admin from "./pages/Admin";
+const Seguimiento = lazy(() => import("./pages/Seguimiento"));
+const Admin = lazy(() => import("./pages/Admin"));
 
 // Título de la pestaña según la página: ayuda cuando hay varias pestañas abiertas.
 const TITULOS: [string, string][] = [["/login", "Ingresar"], ["/agenda", "Agenda"], ["/pacientes/nuevo", "Nuevo paciente"], ["/pacientes", "Pacientes"], ["/ventas", "Ventas"],
@@ -43,7 +45,7 @@ function Layout() {
         <NavLink to="/cuenta" className="btn-sec chico" style={{ textDecoration: "none" }}>Mi cuenta</NavLink>
         <button className="btn-sec chico" onClick={logout}>Cerrar sesión</button>
       </header>
-      <main className="contenedor"><Outlet /></main>
+      <main className="contenedor"><Suspense fallback={<Cargando />}><Outlet /></Suspense></main>
     </>
   );
 }

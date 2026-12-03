@@ -223,4 +223,17 @@ ALTER TABLE ventas DROP COLUMN IF EXISTS cantidad;
 DROP TABLE IF EXISTS productos;
 `,
   },
+  {
+    id: 5,
+    sql: `
+-- Rendimiento: índices para las consultas más repetidas (lista de pacientes, agenda por profesional, informes, historial).
+CREATE INDEX IF NOT EXISTS idx_consent_paciente ON consentimientos(paciente_id);
+CREATE INDEX IF NOT EXISTS idx_citas_prof_fecha ON citas(profesional_id, fecha);
+CREATE INDEX IF NOT EXISTS idx_ventas_vendedor_fecha ON ventas(vendedor_id, fecha);
+CREATE INDEX IF NOT EXISTS idx_planes_paciente ON planes(paciente_id);
+CREATE INDEX IF NOT EXISTS idx_cita_hist_cita ON cita_historial(cita_id);
+CREATE INDEX IF NOT EXISTS idx_evol_paciente ON evoluciones(paciente_id);
+CREATE INDEX IF NOT EXISTS idx_fichaver_paciente ON ficha_versiones(paciente_id, created_at);
+`,
+  },
 ];

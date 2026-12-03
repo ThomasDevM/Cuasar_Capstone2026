@@ -6,12 +6,13 @@ import { AuthProvider } from "./auth";
 import { ToastProvider } from "./ui";
 import "./styles.css";
 
-// onFocus global: al entrar a un campo de texto, número, teléfono o búsqueda se selecciona su contenido
-// (se puede sobrescribir de inmediato). No aplica a áreas de texto, claves, fechas ni casillas.
-const SELECCIONABLES = new Set(["text", "number", "tel", "search", "email", "url"]);
+// onFocus global: al entrar a casi cualquier campo (texto, número, teléfono, búsqueda, correo, clave y áreas de texto)
+// se selecciona su contenido, así se puede sobrescribir de inmediato. Quedan fuera casillas, opciones, fechas y campos de solo lectura.
+const SELECCIONABLES = new Set(["text", "number", "tel", "search", "email", "url", "password"]);
 document.addEventListener("focusin", (e) => {
   const el = e.target;
-  if (el instanceof HTMLInputElement && SELECCIONABLES.has(el.type) && !el.readOnly && el.value) {
+  const campo = el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && SELECCIONABLES.has(el.type));
+  if (campo && !el.readOnly && !el.disabled && el.value) {
     requestAnimationFrame(() => { if (document.activeElement === el) el.select(); });   // evita que el clic deshaga la selección
   }
 });

@@ -52,8 +52,9 @@ export function createApp(db: Db) {
 
   // Frontend compilado (mismo dominio que la API)
   if (fs.existsSync(path.join(config.staticDir, "index.html"))) {
-    app.use(express.static(config.staticDir, { maxAge: "1h", index: false }));
-    app.use((req, res, next) => { if (req.method === "GET" && !req.path.startsWith("/api")) return res.sendFile(path.join(config.staticDir, "index.html")); next(); });
+    // Los archivos de /assets llevan hash en el nombre: se pueden cachear un año. El resto (logo, iconos) 1 hora.
+    app.use(express.static(config.staticDir, { maxAge: "1h", index: false, setHeaders: (res, f) => { if (f.includes(`${path.sep}assets${path.sep}`)) res.setHeader("Cache-Control", "public, max-age=31536000, immutable"); } }));
+    app.use((req, res, next) => { if (req.method === "GET" && !req.path.startsWith("/api")) { res.setHeader("Cache-Control", "no-cache"); return res.sendFile(path.join(config.staticDir, "index.html")); } next(); });
   }
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
