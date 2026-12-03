@@ -1,7 +1,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ANTECEDENTES, addDays, api, clp, fechaCorta, hoyStr, MEDIOS, qs } from "./api";
+<<<<<<< HEAD
 import { Alerta, Campo, Cargando, Insignia, Modal, MontoCLP, Pestanas, SinOpciones, opcionInicial, useData, useToast } from "./ui";
+=======
+import { Alerta, Campo, Cargando, Insignia, Modal, Pestanas, useData, useToast } from "./ui";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 
 /** Registrar un cobro: de una atención o libre. */
 export function CobroModal({ cita, onClose, onDone }: { cita?: any; onClose(): void; onDone(): void }) {
@@ -12,8 +16,13 @@ export function CobroModal({ cita, onClose, onDone }: { cita?: any; onClose(): v
   const [medio, setMedio] = useState("EFECTIVO"), [boleta, setBoleta] = useState("");
   const [error, setError] = useState(""), [enviando, setEnviando] = useState(false);
   const pendientes = useData(() => (cita ? Promise.resolve([cita]) : api.get<any[]>("/citas" + qs({ desde: addDays(hoyStr(), -10), hasta: hoyStr() }))), []);
+<<<<<<< HEAD
   const lista = pendientes.data && pendientes.data.filter((c) => !c.pagada && c.estado !== "CANCELADA" && c.estado !== "INASISTENCIA");
   const elegida = lista?.find((c) => String(c.id) === citaId);
+=======
+  const lista = (pendientes.data ?? []).filter((c) => !c.pagada && c.estado !== "CANCELADA" && c.estado !== "INASISTENCIA");
+  const elegida = lista.find((c) => String(c.id) === citaId);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 
   async function enviar(e: FormEvent) {
     e.preventDefault(); setError(""); setEnviando(true);
@@ -34,6 +43,7 @@ export function CobroModal({ cita, onClose, onDone }: { cita?: any; onClose(): v
           <Campo label="Atención" ancho><input type="text" readOnly value={`${cita.paciente} · ${cita.servicio} · ${cita.fecha} ${cita.hora}`} /></Campo>
         ) : (
           <Campo label="Atención sin cobrar (últimos 10 días)" ancho>
+<<<<<<< HEAD
             <select value={citaId} onChange={(e) => { setCitaId(e.target.value); const c = lista?.find((x) => String(x.id) === e.target.value); setMonto(c ? String(c.precio) : ""); }} required disabled={lista?.length === 0}>
               <option value="">{opcionInicial(lista, "No hay atenciones pendientes de cobro")}</option>{(lista ?? []).map((c) => <option key={c.id} value={c.id}>{c.fecha} {c.hora} · {c.paciente} · {c.servicio}</option>)}
             </select>
@@ -42,6 +52,15 @@ export function CobroModal({ cita, onClose, onDone }: { cita?: any; onClose(): v
         ))}
         {modo === "libre" && <Campo label="Descripción" ancho><input type="text" value={desc} onChange={(e) => setDesc(e.target.value)} required minLength={2} /></Campo>}
         {<Campo label={modo === "cita" && elegida ? `Monto (valor del servicio ${clp(elegida.precio)})` : "Monto"}><MontoCLP value={monto} onChange={setMonto} required={modo === "libre"} etiqueta="Monto" /></Campo>}
+=======
+            <select value={citaId} onChange={(e) => { setCitaId(e.target.value); const c = lista.find((x) => String(x.id) === e.target.value); setMonto(c ? String(c.precio) : ""); }} required>
+              <option value="">Seleccione…</option>{lista.map((c) => <option key={c.id} value={c.id}>{c.fecha} {c.hora} · {c.paciente} · {c.servicio}</option>)}
+            </select>
+          </Campo>
+        ))}
+        {modo === "libre" && <Campo label="Descripción" ancho><input type="text" value={desc} onChange={(e) => setDesc(e.target.value)} required minLength={2} /></Campo>}
+        {<Campo label={modo === "cita" && elegida ? `Monto (valor del servicio ${clp(elegida.precio)})` : "Monto"}><input type="number" min={0} value={monto} onChange={(e) => setMonto(e.target.value)} required={modo === "libre"} /></Campo>}
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
         <Campo label="Medio de pago"><select value={medio} onChange={(e) => setMedio(e.target.value)}>{Object.entries(MEDIOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Campo>
         <Campo label="N° de boleta (opcional)"><input type="text" value={boleta} onChange={(e) => setBoleta(e.target.value)} placeholder="Emitida en su sistema de pago" /></Campo>
         <div className="ancho acciones" style={{ gridColumn: "1 / -1" }}><button className="btn" disabled={enviando}>Registrar cobro</button><button type="button" className="btn-sec" onClick={onClose}>Cancelar</button></div>
@@ -110,7 +129,11 @@ export function HistorialModal({ pacienteId, citaId, onClose }: { pacienteId: nu
   );
 }
 
+<<<<<<< HEAD
 /** Buscador de pacientes por RUN (con o sin puntos y guion) o nombre. */
+=======
+/** Buscador de pacientes por RUT (con o sin puntos y guion) o nombre. */
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 function useBusqueda(q: string) {
   const [res, setRes] = useState<any[] | null>(null);
   useEffect(() => {
@@ -127,7 +150,11 @@ export function BuscadorGlobal() {
   const nav = useNavigate(); const [q, setQ] = useState(""); const res = useBusqueda(q);
   return (
     <div className="buscador sin-imprimir">
+<<<<<<< HEAD
       <input type="search" placeholder="Buscar por RUN o nombre…" value={q} aria-label="Buscar paciente por RUN" onChange={(e) => setQ(e.target.value)}
+=======
+      <input type="search" placeholder="Buscar por RUT o nombre…" value={q} aria-label="Buscar paciente por RUT" onChange={(e) => setQ(e.target.value)}
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
         onKeyDown={(e) => { if (e.key === "Enter" && res?.[0]) { nav(`/pacientes/${res[0].id}`); setQ(""); } if (e.key === "Escape") setQ(""); }} />
       <Resultados res={res} onElegir={(p) => { nav(`/pacientes/${p.id}`); setQ(""); }} />
     </div>
@@ -137,7 +164,11 @@ export function BuscadorGlobal() {
 export function SelectorPaciente({ value, onChange }: { value: any | null; onChange(p: any | null): void }) {
   const [q, setQ] = useState(""); const res = useBusqueda(q);
   if (value) return <div className="paciente-sel"><span><b>{value.nombre}</b> · {value.rut}</span><button type="button" className="btn-sec chico" onClick={() => onChange(null)}>Cambiar</button></div>;
+<<<<<<< HEAD
   return <div className="buscador" style={{ minWidth: 0 }}><input type="search" placeholder="Escriba el RUN o el nombre del paciente…" value={q} onChange={(e) => setQ(e.target.value)} autoFocus /><Resultados res={res} onElegir={(p) => { onChange(p); setQ(""); }} /></div>;
+=======
+  return <div className="buscador" style={{ minWidth: 0 }}><input type="search" placeholder="Escriba el RUT o el nombre del paciente…" value={q} onChange={(e) => setQ(e.target.value)} autoFocus /><Resultados res={res} onElegir={(p) => { onChange(p); setQ(""); }} /></div>;
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 }
 
 /** Bloques de 30 minutos libres del profesional en la fecha elegida. */
@@ -152,7 +183,10 @@ export function SelectorBloques({ fecha, profesionalId, duracion, pacienteId, ex
   }, [d.data]);
   if (!profesionalId) return <p style={{ color: "var(--gris)", margin: 0, fontSize: ".85rem" }}>Elija primero el profesional para ver sus horarios libres.</p>;
   if (!d.data) return <p style={{ color: "var(--gris)", margin: 0 }}>Buscando horarios…</p>;
+<<<<<<< HEAD
   if (d.data.cerrado) return <p style={{ color: "var(--gris)", margin: 0, fontSize: ".85rem" }}>El centro no atiende este día. Elija otra fecha.</p>;
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   const libres = d.data.slots.filter((s: any) => s.libre).length;
   return (
     <div>

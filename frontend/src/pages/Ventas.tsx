@@ -2,7 +2,11 @@ import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth";
 import { api, clp, fechaCorta, mesActual, MEDIOS } from "../api";
+<<<<<<< HEAD
 import { Alerta, Campo, Cargando, Metrica, Modal, MontoCLP, Vacio, useData, useToast } from "../ui";
+=======
+import { Alerta, Campo, Cargando, Metrica, Modal, Vacio, useData, useToast } from "../ui";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 import { CobroModal } from "../forms";
 
 function EditarVenta({ venta, onClose, onDone }: { venta: any; onClose(): void; onDone(): void }) {
@@ -10,7 +14,11 @@ function EditarVenta({ venta, onClose, onDone }: { venta: any; onClose(): void; 
   async function guardar(e: React.FormEvent) { e.preventDefault(); try { await api.patch(`/ventas/${venta.id}`, { medio_pago: f.medio_pago, nro_boleta: f.nro_boleta || null, monto: Number(f.monto), fecha: f.fecha }); toast("Venta actualizada"); onDone(); onClose(); } catch (err: any) { setError(err.message); } }
   return <Modal titulo={`Editar venta · ${venta.descripcion}`} onClose={onClose}>
     <form onSubmit={guardar} className="form-rejilla"><div className="campo ancho"><Alerta>{error}</Alerta></div>
+<<<<<<< HEAD
       <Campo label="Monto"><MontoCLP value={f.monto} onChange={(m) => setF({ ...f, monto: m })} required etiqueta="Monto" /></Campo>
+=======
+      <Campo label="Monto"><input type="number" min={0} value={f.monto} onChange={(e) => setF({ ...f, monto: e.target.value })} required /></Campo>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
       <Campo label="Fecha"><input type="date" value={f.fecha} onChange={(e) => setF({ ...f, fecha: e.target.value })} required /></Campo>
       <Campo label="Medio de pago"><select value={f.medio_pago} onChange={(e) => setF({ ...f, medio_pago: e.target.value })}>{Object.entries(MEDIOS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Campo>
       <Campo label="N° de boleta"><input type="text" value={f.nro_boleta} onChange={(e) => setF({ ...f, nro_boleta: e.target.value })} /></Campo>

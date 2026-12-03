@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 import { useEffect } from "react";
 import { Link, NavLink, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+=======
+import { NavLink, Navigate, Outlet, Route, Routes } from "react-router-dom";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 import { useAuth } from "./auth";
 import { Cargando } from "./ui";
 import Login from "./pages/Login";
@@ -13,6 +17,7 @@ import { BuscadorGlobal } from "./forms";
 import Seguimiento from "./pages/Seguimiento";
 import Admin from "./pages/Admin";
 
+<<<<<<< HEAD
 // Título de la pestaña según la página: ayuda cuando hay varias pestañas abiertas.
 const TITULOS: [string, string][] = [["/login", "Ingresar"], ["/agenda", "Agenda"], ["/pacientes/nuevo", "Nuevo paciente"], ["/pacientes", "Pacientes"], ["/ventas", "Ventas"],
   ["/informes", "Informes"], ["/seguimiento", "Seguimiento"], ["/admin", "Administración"], ["/cuenta", "Mi cuenta"]];
@@ -21,6 +26,8 @@ function useTituloPestana() {
   useEffect(() => { document.title = `${TITULOS.find(([p]) => pathname.startsWith(p))?.[1] ?? "Inicio"} · Deva Aesthetic House`; }, [pathname]);
 }
 
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 function Layout() {
   const { user, logout } = useAuth();
   const admin = user!.rol === "ADMIN";
@@ -29,7 +36,11 @@ function Layout() {
     <>
       <div className="topbar"><span>Kinesiología Dermatofuncional &amp; Medicina Estética</span><span>{user!.nombre} · {admin ? "Dirección" : "Profesional"}</span></div>
       <header className="nav">
+<<<<<<< HEAD
         <Link to="/" className="logo" aria-label="Deva Aesthetic House · ir al inicio"><img src="/logo-deva.png" alt="Deva Aesthetic House" /></Link>
+=======
+        <div className="logo"><h2>Deva</h2><span>Aesthetic House</span></div>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
         <nav className="nav-links" aria-label="Principal">
           <NavLink to="/" end className={link}>Inicio</NavLink>
           <NavLink to="/agenda" className={link}>Agenda</NavLink>
@@ -59,7 +70,10 @@ function Protegida({ soloAdmin }: { soloAdmin?: boolean }) {
 
 export default function App() {
   const { user, loading } = useAuth();
+<<<<<<< HEAD
   useTituloPestana();
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   if (loading) return <Cargando />;
   return (
     <Routes>

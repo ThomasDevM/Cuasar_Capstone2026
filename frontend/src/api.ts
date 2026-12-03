@@ -42,6 +42,7 @@ export const ESTADOS: Record<string, string> = { AGENDADA: "Agendada", CONFIRMAD
 export const MEDIOS: Record<string, string> = { EFECTIVO: "Efectivo", TRANSFERENCIA: "Transferencia", DEBITO: "Débito", CREDITO: "Crédito", OTRO: "Otro" };
 /** Claves antiguas de antecedentes (fichas creadas antes del catálogo editable). */
 export const ANTECEDENTES: Record<string, string> = { hipertension: "Hipertensión", diabetes: "Diabetes", resistencia_insulina: "Resistencia a la insulina", alergias: "Alergias / Dermatitis", acne: "Acné", rosacea: "Rosácea" };
+<<<<<<< HEAD
 // Correo válido: formato correcto y una terminación real (rechaza errores como "gmail.casd").
 const TERMINACIONES = new Set(["com","cl","net","org","edu","gob","gov","mil","int","info","biz","io","co","me","app","dev","ai","tv","es","ar","pe","mx","bo","uy","py","ec","ve","br","us","ca","uk","de","fr","it","pt","nl","ch","au","nz","jp","cn","online","site","store","tech","xyz","email","cloud","live"]);
 export function emailValido(e: string): boolean {
@@ -62,5 +63,14 @@ export function horarioDelDia(cfg: Record<string, string>, fecha: string): { des
 // Se usa también mientras se escribe: limita a 9 caracteres (8 dígitos + verificador).
 export function formatearRut(r: string) {
   const c = r.replace(/[^0-9kK]/g, "").toUpperCase().slice(0, 9); if (c.length < 2) return c;
+=======
+export function validarRut(r: string) {
+  const c = r.replace(/[^0-9kK]/g, "").toUpperCase(); if (c.length < 8 || c.length > 9) return false;
+  let s = 0, m = 2; for (let i = c.length - 2; i >= 0; i--) { s += Number(c[i]) * m; m = m === 7 ? 2 : m + 1; }
+  const d = 11 - (s % 11); return (d === 11 ? "0" : d === 10 ? "K" : String(d)) === c[c.length - 1];
+}
+export function formatearRut(r: string) {
+  const c = r.replace(/[^0-9kK]/g, "").toUpperCase(); if (c.length < 2) return c;
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   return `${c.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}-${c.slice(-1)}`;
 }

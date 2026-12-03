@@ -28,15 +28,25 @@ beforeAll(async () => {
   await seedBase(db); await seedDemo(db);
   app = createApp(db);
   admin = await login("sandra"); fran = await login("fmunoz");
+<<<<<<< HEAD
   // Estas pruebas no tratan del horario: se abre la agenda todo el día (el horario real se prueba en nuevo.test.ts).
   await admin.put("/api/v1/config").send({ horario_inicio: "00:00", horario_fin: "23:30", horario_fin_sabado: "23:30", atiende_domingo: "true" });
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 });
 afterAll(async () => { await db.close(); });
 
 describe("utilidades", () => {
+<<<<<<< HEAD
   it("exige que el RUN tenga número y dígito verificador (sin revisar el cálculo)", () => {
     for (const ok of ["11.111.111-1", "11111111-2", "9.999.999-K", "123456785"]) expect(validarRut(ok)).toBe(true);
     for (const malo of ["12", "1.234-5", "11.111.111", "11.111.111-", "11.111.11A-1", "11.111.111-X"]) expect(validarRut(malo)).toBe(false);
+=======
+  it("valida el RUT con dígito verificador", () => {
+    expect(validarRut("11.111.111-1")).toBe(true);
+    expect(validarRut("11111111-2")).toBe(false);
+    expect(validarRut("12")).toBe(false);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   });
 });
 
@@ -60,9 +70,15 @@ describe("autenticación y permisos", () => {
 });
 
 describe("pacientes y ficha", () => {
+<<<<<<< HEAD
   it("rechaza RUN inválido, crea y evita duplicados", async () => {
     const base = { nombre: "Paciente Prueba", antecedentes: ["acne"] };
     expect((await admin.post("/api/v1/pacientes").send({ ...base, rut: "11.111.111" })).status).toBe(400);   // sin dígito verificador
+=======
+  it("rechaza RUT inválido, crea y evita duplicados", async () => {
+    const base = { nombre: "Paciente Prueba", antecedentes: ["acne"] };
+    expect((await admin.post("/api/v1/pacientes").send({ ...base, rut: "11.111.111-9" })).status).toBe(400);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
     const ok = await admin.post("/api/v1/pacientes").send({ ...base, rut: "9.999.999-3" });
     expect(ok.status).toBe(201);
     expect((await admin.post("/api/v1/pacientes").send({ ...base, rut: "9999999-3" })).status).toBe(409);

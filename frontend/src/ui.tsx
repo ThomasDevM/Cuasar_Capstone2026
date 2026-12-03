@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
+=======
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 import { ESTADOS } from "./api";
 
 /* ---------- Avisos ---------- */
@@ -40,11 +44,16 @@ export function Modal({ titulo, onClose, children, ancho = 560 }: { titulo: stri
     </div>
   );
 }
+<<<<<<< HEAD
 export const Campo = ({ label, children, ancho, error }: { label: string; children: ReactNode; ancho?: boolean; error?: string }) => <label className={`campo${ancho ? " ancho" : ""}${error ? " con-error" : ""}`}><span>{label}</span>{children}{error && <small className="error-campo" role="alert">{error}</small>}</label>;
+=======
+export const Campo = ({ label, children, ancho }: { label: string; children: ReactNode; ancho?: boolean }) => <label className={`campo${ancho ? " ancho" : ""}`}><span>{label}</span>{children}</label>;
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 export const Alerta = ({ children, tipo = "error" }: { children?: ReactNode; tipo?: "error" | "ok" | "info" }) => (children ? <div className={`alerta alerta-${tipo}`} role="alert">{children}</div> : null);
 export const Insignia = ({ estado }: { estado: string }) => <span className={`insignia est-${estado}`}>{ESTADOS[estado] ?? estado}</span>;
 export const Cargando = () => <div className="cargando">Cargando…</div>;
 export const Vacio = ({ children }: { children: ReactNode }) => <p className="vacio">{children}</p>;
+<<<<<<< HEAD
 // Primera opción de un <select>: evita que una lista vacía parezca un error.
 export const opcionInicial = (lista: unknown[] | null, vacio: string) => (lista === null ? "Cargando…" : lista.length ? "Seleccione…" : vacio);
 export const SinOpciones = ({ children }: { children: ReactNode }) => <small className="sin-opciones">{children}</small>;
@@ -133,6 +142,8 @@ export function CelularCL({ value, onChange, onBlur }: { value: string; onChange
     {aviso && <small className="sin-opciones" role="alert">El celular debe empezar con 9.</small>}
   </>);
 }
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 export function Pestanas({ items, activa, onChange }: { items: [string, string][]; activa: string; onChange(k: string): void }) {
   return <div className="pestanas" role="tablist">{items.map(([k, t]) => <button key={k} role="tab" aria-selected={activa === k} className={activa === k ? "activa" : ""} onClick={() => onChange(k)}>{t}</button>)}</div>;
 }

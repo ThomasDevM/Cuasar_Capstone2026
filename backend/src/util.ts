@@ -16,7 +16,11 @@ export function parse<T>(schema: ZodType<T>, data: unknown): T {
   return r.data;
 }
 
+<<<<<<< HEAD
 /* ---------- RUN chileno ---------- */
+=======
+/* ---------- RUT chileno ---------- */
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 export const limpiarRut = (r: string) => r.replace(/[^0-9kK]/g, "").toUpperCase();
 export function dvRut(cuerpo: string): string {
   let suma = 0, mult = 2;
@@ -24,15 +28,23 @@ export function dvRut(cuerpo: string): string {
   const r = 11 - (suma % 11);
   return r === 11 ? "0" : r === 10 ? "K" : String(r);
 }
+<<<<<<< HEAD
 // Solo exige el formato completo: 7 u 8 dígitos y un dígito verificador (0-9 o K), con o sin puntos y guion.
 // No se revisa el cálculo del verificador: decisión del equipo para no bloquear el ingreso.
 export function validarRut(r: string): boolean {
   return /^\d{1,2}\.?\d{3}\.?\d{3}-?[0-9kK]$/.test(r.trim());
+=======
+export function validarRut(r: string): boolean {
+  const c = limpiarRut(r);
+  if (c.length < 8 || c.length > 9) return false;
+  return dvRut(c.slice(0, -1)) === c.slice(-1);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 }
 export function formatearRut(r: string): string {
   const c = limpiarRut(r);
   return `${c.slice(0, -1).replace(/\B(?=(\d{3})+(?!\d))/g, ".")}-${c.slice(-1)}`;
 }
+<<<<<<< HEAD
 // Correo válido: formato correcto y una terminación real (rechaza errores como "gmail.casd").
 const TERMINACIONES = new Set(["com","cl","net","org","edu","gob","gov","mil","int","info","biz","io","co","me","app","dev","ai","tv","es","ar","pe","mx","bo","uy","py","ec","ve","br","us","ca","uk","de","fr","it","pt","nl","ch","au","nz","jp","cn","online","site","store","tech","xyz","email","cloud","live"]);
 export function emailValido(e: string): boolean {
@@ -40,6 +52,9 @@ export function emailValido(e: string): boolean {
   return !!m && !e.includes("..") && TERMINACIONES.has(m[1].toLowerCase());
 }
 export const rutSchema = z.string().refine(validarRut, "RUN incompleto: debe tener el número y el dígito verificador (ej. 12.345.678-5)").transform(formatearRut);
+=======
+export const rutSchema = z.string().refine(validarRut, "RUT inválido (revise el dígito verificador)").transform(formatearRut);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 
 /* ---------- Fechas (zona horaria del centro) ---------- */
 export const hoy = (): string => new Intl.DateTimeFormat("en-CA", { timeZone: config.timezone }).format(new Date());
@@ -51,6 +66,7 @@ export const fechaSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "fecha debe s
 export const horaSchema = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "hora debe ser HH:MM");
 export const mesSchema = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "mes debe ser AAAA-MM");
 export const minutos = (hora: string) => Number(hora.slice(0, 2)) * 60 + Number(hora.slice(3, 5));
+<<<<<<< HEAD
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 /* ---------- Horario de atención (configurable en Administración) ---------- */
@@ -67,6 +83,8 @@ export function validarHorario(aj: Record<string, string>, fecha: string, ini: n
   if (!h) throw new HttpError(400, "El centro no atiende ese día", "DIA_CERRADO");
   if (ini < h.desde || fin > h.hasta) throw new HttpError(400, `La cita queda fuera del horario de atención (${hhmm(h.desde)} a ${hhmm(h.hasta)})`, "FUERA_DE_HORARIO");
 }
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 
 /* ---------- Mensajería ---------- */
 export function normalizarCelular(c?: string | null): string {
@@ -75,6 +93,7 @@ export function normalizarCelular(c?: string | null): string {
   if (d.length === 9 && d.startsWith("9")) return "56" + d;
   return d;
 }
+<<<<<<< HEAD
 // Celular chileno: acepta "912345678", "+56 9 1234 5678", "56912345678"…; se guarda como "+56 9 1234 5678".
 export function formatearCelular(c: string): string | null {
   let d = c.replace(/\D/g, "");
@@ -88,6 +107,8 @@ export const celularSchema = z.string().max(30).nullish().transform((c, ctx) => 
   if (!f) { ctx.addIssue({ code: "custom", message: "celular chileno inválido (debe ser +56 9 y 8 dígitos)" }); return z.NEVER; }
   return f;
 });
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 export function waLink(celular: string | null | undefined, mensaje: string): string {
   const n = normalizarCelular(celular);
   return n ? `https://wa.me/${n}?text=${encodeURIComponent(mensaje)}` : "";

@@ -1,8 +1,13 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useAuth } from "../auth";
+<<<<<<< HEAD
 import { ANTECEDENTES, api, clp, emailValido, fechaCorta, fechaHora, formatearRut, validarRut } from "../api";
 import { Alerta, Campo, Cargando, CelularCL, celularValido, Firma, Insignia, Modal, Pestanas, SinOpciones, Vacio, opcionInicial, useData, useToast } from "../ui";
+=======
+import { ANTECEDENTES, api, clp, fechaCorta, fechaHora, formatearRut, validarRut } from "../api";
+import { Alerta, Campo, Cargando, Firma, Insignia, Modal, Pestanas, Vacio, useData, useToast } from "../ui";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 import { EvolucionModal } from "../forms";
 
 export function PacientesLista() {
@@ -13,10 +18,17 @@ export function PacientesLista() {
   return (
     <>
       <div className="pagina-cab"><h2>Pacientes</h2><Link to="/pacientes/nuevo" className="btn">+ Nuevo paciente</Link></div>
+<<<<<<< HEAD
       <div className="barra-fecha"><input type="search" placeholder="Buscar por nombre o RUN…" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 360 }} aria-label="Buscar paciente" /></div>
       <Alerta>{error}</Alerta>
       {loading && !data ? <Cargando /> : (
         <div className="tabla-wrap"><table><thead><tr><th>Paciente</th><th>RUN</th><th>Celular</th><th>Consentimiento</th><th>Última atención</th></tr></thead>
+=======
+      <div className="barra-fecha"><input type="search" placeholder="Buscar por nombre o RUT…" value={q} onChange={(e) => setQ(e.target.value)} style={{ maxWidth: 360 }} aria-label="Buscar paciente" /></div>
+      <Alerta>{error}</Alerta>
+      {loading && !data ? <Cargando /> : (
+        <div className="tabla-wrap"><table><thead><tr><th>Paciente</th><th>RUT</th><th>Celular</th><th>Consentimiento</th><th>Última atención</th></tr></thead>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
           <tbody>
             {(data ?? []).map((p) => (
               <tr key={p.id} className="fila-click" onClick={() => nav(`/pacientes/${p.id}`)}>
@@ -38,12 +50,16 @@ export function PacienteForm() {
   const actual = useData(() => (id ? api.get<any>(`/pacientes/${id}`) : Promise.resolve(null)), [id]);
   const enf = useData(() => api.get<any[]>("/enfermedades"), []);
   const [f, setF] = useState<any>(null), [error, setError] = useState(""), [enviando, setEnviando] = useState(false);
+<<<<<<< HEAD
   const [tocado, setTocado] = useState<Record<string, boolean>>({}), [intento, setIntento] = useState(false);
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   const base = { nombre: "", rut: "", edad: "", celular: "", email: "", motivo: "", antecedentes: [] as string[], medicamentos: "", otras: "" };
   const v = f ?? (actual.data ? { ...base, ...actual.data, edad: actual.data.edad ?? "", celular: actual.data.celular ?? "", email: actual.data.email ?? "", motivo: actual.data.motivo ?? "", medicamentos: actual.data.medicamentos ?? "", otras: actual.data.otras ?? "" } : base);
   const set = (k: string, val: any) => setF({ ...v, [k]: val });
   const toggle = (k: string) => set("antecedentes", v.antecedentes.includes(k) ? v.antecedentes.filter((x: string) => x !== k) : [...v.antecedentes, k]);
   if (editando && actual.loading) return <Cargando />;
+<<<<<<< HEAD
   // Errores por campo: se muestran al salir del campo o al intentar guardar.
   const errores: Record<string, string> = {
     rut: !v.rut ? "Ingrese el RUN." : !validarRut(v.rut) ? "RUN incompleto: debe tener el número y el dígito verificador (ej. 12.345.678-5)." : "",
@@ -57,6 +73,12 @@ export function PacienteForm() {
     e.preventDefault(); setError("");
     setIntento(true);
     if (Object.values(errores).some(Boolean)) return setError("Revise los campos marcados en rojo.");
+=======
+
+  async function enviar(e: FormEvent) {
+    e.preventDefault(); setError("");
+    if (!validarRut(v.rut)) return setError("El RUT no es válido (revise el dígito verificador).");
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
     setEnviando(true);
     const body = { nombre: v.nombre, rut: v.rut, edad: v.edad === "" ? null : Number(v.edad), celular: v.celular || null, email: v.email || null, motivo: v.motivo || null, antecedentes: v.antecedentes, medicamentos: v.medicamentos || null, otras: v.otras || null };
     try {
@@ -72,10 +94,17 @@ export function PacienteForm() {
         <div className="tarjeta"><h3>Datos personales</h3>
           <div className="form-rejilla">
             <Campo label="Nombre completo"><input type="text" value={v.nombre} onChange={(e) => set("nombre", e.target.value)} placeholder="Ej. María Pérez" required /></Campo>
+<<<<<<< HEAD
             <Campo label="RUN" error={ver("rut")}><input type="text" value={v.rut} onChange={(e) => set("rut", formatearRut(e.target.value))} onBlur={toca("rut")} aria-invalid={!!ver("rut")} placeholder="12.345.678-5" maxLength={12} autoComplete="off" required /></Campo>
             <Campo label="Edad"><input type="number" min={0} max={120} value={v.edad} onChange={(e) => set("edad", e.target.value)} /></Campo>
             <Campo label="Celular" error={ver("celular")}><CelularCL value={v.celular} onChange={(c) => set("celular", c)} onBlur={toca("celular")} /></Campo>
             <Campo label="Correo electrónico" ancho error={ver("email")}><input type="email" value={v.email} onChange={(e) => set("email", e.target.value.replace(/\s/g, "").toLowerCase())} onBlur={toca("email")} aria-invalid={!!ver("email")} placeholder="nombre@correo.com" /></Campo>
+=======
+            <Campo label="RUT"><input type="text" value={v.rut} onChange={(e) => set("rut", e.target.value)} onBlur={(e) => set("rut", formatearRut(e.target.value))} placeholder="12.345.678-5" required /></Campo>
+            <Campo label="Edad"><input type="number" min={0} max={120} value={v.edad} onChange={(e) => set("edad", e.target.value)} /></Campo>
+            <Campo label="Celular"><input type="tel" value={v.celular} onChange={(e) => set("celular", e.target.value)} placeholder="+56 9 1234 5678" /></Campo>
+            <Campo label="Correo electrónico" ancho><input type="email" value={v.email} onChange={(e) => set("email", e.target.value)} /></Campo>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
             <Campo label="Motivo de consulta" ancho><textarea rows={3} value={v.motivo} onChange={(e) => set("motivo", e.target.value)} /></Campo>
           </div></div>
         <div className="tarjeta"><h3>Historial clínico</h3>
@@ -120,8 +149,11 @@ function ConsentimientoModal({ paciente, onClose, onDone }: { paciente: any; onC
 function PlanModal({ paciente, onClose, onDone }: { paciente: any; onClose(): void; onDone(): void }) {
   const toast = useToast();
   const servs = useData(() => api.get<any[]>("/servicios"), []);
+<<<<<<< HEAD
   const admin = useAuth().user!.rol === "ADMIN";
   const servsPlan = servs.data && servs.data.filter((s) => s.activo && s.sesiones > 1);
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   const [servicio, setServicio] = useState(""), [total, setTotal] = useState(6), [origen, setOrigen] = useState("EVALUACION"), [error, setError] = useState("");
   async function enviar(e: FormEvent) {
     e.preventDefault();
@@ -131,8 +163,12 @@ function PlanModal({ paciente, onClose, onDone }: { paciente: any; onClose(): vo
     <Modal titulo="Nuevo plan de tratamiento" onClose={onClose}>
       <form onSubmit={enviar} className="form-rejilla">
         <div className="campo ancho"><Alerta>{error}</Alerta></div>
+<<<<<<< HEAD
         <Campo label="Servicio" ancho><select value={servicio} onChange={(e) => { setServicio(e.target.value); const s = (servs.data ?? []).find((x) => String(x.id) === e.target.value); if (s) setTotal(s.sesiones); }} required disabled={servsPlan?.length === 0}><option value="">{opcionInicial(servsPlan, "No hay tratamientos de varias sesiones")}</option>{(servsPlan ?? []).map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select>
           {servsPlan?.length === 0 && <SinOpciones>Un plan requiere un tratamiento con más de una sesión. {admin ? <>Créelo en <Link to="/admin?tab=servicios">Administración → Tratamientos</Link>.</> : "Pida a Dirección que lo cree."}</SinOpciones>}</Campo>
+=======
+        <Campo label="Servicio" ancho><select value={servicio} onChange={(e) => { setServicio(e.target.value); const s = (servs.data ?? []).find((x) => String(x.id) === e.target.value); if (s) setTotal(s.sesiones); }} required><option value="">Seleccione…</option>{(servs.data ?? []).filter((s) => s.activo && s.sesiones > 1).map((s) => <option key={s.id} value={s.id}>{s.nombre}</option>)}</select></Campo>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
         <Campo label="N° de sesiones (definido en la evaluación)"><input type="number" min={1} max={60} value={total} onChange={(e) => setTotal(Number(e.target.value))} /></Campo>
         <Campo label="Origen"><select value={origen} onChange={(e) => setOrigen(e.target.value)}><option value="EVALUACION">Evaluación del centro</option><option value="DERIVACION">Derivación médica</option></select></Campo>
         <div className="campo ancho acciones"><button className="btn">Crear plan</button><button type="button" className="btn-sec" onClick={onClose}>Cancelar</button></div>

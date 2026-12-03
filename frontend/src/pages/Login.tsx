@@ -1,6 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { useAuth } from "../auth";
+<<<<<<< HEAD
 import { Alerta, ClaveInput } from "../ui";
+=======
+import { Alerta } from "../ui";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
 
 export default function Login() {
   const { login } = useAuth();
@@ -12,11 +16,19 @@ export default function Login() {
   return (
     <div className="login-fondo">
       <div className="login">
+<<<<<<< HEAD
         <h1 className="login-logo"><img src="/logo-deva.png" alt="Deva Aesthetic House" /></h1>
         <form onSubmit={enviar}>
           <Alerta>{error}</Alerta>
           <label className="campo"><span>Usuario</span><input type="text" value={username} onChange={(e) => setU(e.target.value)} autoComplete="username" autoCapitalize="none" spellCheck={false} autoFocus required /></label>
           <label className="campo"><span>Clave</span><ClaveInput value={password} onChange={setP} autoComplete="current-password" required /></label>
+=======
+        <h1>Deva</h1><div className="sub">Aesthetic House</div>
+        <form onSubmit={enviar}>
+          <Alerta>{error}</Alerta>
+          <label className="campo"><span>Usuario</span><input type="text" value={username} onChange={(e) => setU(e.target.value)} autoComplete="username" autoFocus required /></label>
+          <label className="campo"><span>Clave</span><input type="password" value={password} onChange={(e) => setP(e.target.value)} autoComplete="current-password" required /></label>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
           <button className="btn" disabled={cargando}>{cargando ? "Ingresando…" : "Ingresar"}</button>
         </form>
         <small>Sistema interno de gestión · v1.0</small>

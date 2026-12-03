@@ -18,8 +18,11 @@ beforeAll(async () => {
   db = await createDb(process.env.TEST_DATABASE_URL ? { url: process.env.TEST_DATABASE_URL.replace(/\/(\w+)$/, "/$1_b") } : { memory: true });
   await seedBase(db); await seedDemo(db); app = createApp(db);
   admin = await login("sandra"); fran = await login("fmunoz");
+<<<<<<< HEAD
   // Estas pruebas no tratan del horario: se abre la agenda todo el día (el horario real se prueba en nuevo.test.ts).
   await admin.put("/api/v1/config").send({ horario_inicio: "00:00", horario_fin: "23:30", horario_fin_sabado: "23:30", atiende_domingo: "true" });
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   const g = async (x: string) => (await admin.get(`/api/v1/${x}`)).body;
   const [pr, sv, bx, pc] = await Promise.all([g("profesionales"), g("servicios"), g("boxes"), g("pacientes?q=Sofía")]);
   ids = { fran: pr.find((p: any) => p.nombre.startsWith("Francisca")).id, dani: pr.find((p: any) => p.nombre.startsWith("Daniela")).id, marce: pr.find((p: any) => p.nombre.startsWith("Marcela")).id,

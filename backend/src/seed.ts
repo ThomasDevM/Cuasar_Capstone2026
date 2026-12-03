@@ -17,19 +17,27 @@ const CONFIG_BASE: Record<string, string> = {
   mensaje_recordatorio: "Hola {nombre}, te recordamos tu cita en {centro}: {fecha} a las {hora} ({servicio}). Responde CONFIRMO o avísanos si necesitas reprogramar. ¡Te esperamos!",
   enlace_encuesta: "",
   horario_inicio: "09:00",
+<<<<<<< HEAD
   horario_fin: "20:00",
   horario_fin_sabado: "14:00",
   atiende_domingo: "false",
+=======
+  horario_fin: "19:00",
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   hora_recordatorio: "18",
   email_avisos: "true",
 };
 
 export async function seedBase(db: Db) {
+<<<<<<< HEAD
   // Instalaciones previas tenían 19:00 como fin por defecto: se lleva una sola vez al horario real (20:00).
   const [{ n: horarioV2 }] = await db.query("SELECT count(*)::int AS n FROM config WHERE clave='horario_v2'");
   if (!horarioV2) await db.query("UPDATE config SET valor='20:00' WHERE clave='horario_fin' AND valor='19:00'");
   for (const [k, v] of Object.entries(CONFIG_BASE)) await db.query("INSERT INTO config(clave,valor) VALUES ($1,$2) ON CONFLICT (clave) DO NOTHING", [k, v]);
   await db.query("INSERT INTO config(clave,valor) VALUES ('horario_v2','1') ON CONFLICT (clave) DO NOTHING");
+=======
+  for (const [k, v] of Object.entries(CONFIG_BASE)) await db.query("INSERT INTO config(clave,valor) VALUES ($1,$2) ON CONFLICT (clave) DO NOTHING", [k, v]);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
   const [{ n: boxes }] = await db.query("SELECT count(*)::int AS n FROM boxes");
   if (!boxes) for (const b of ["Box 1", "Box 2", "Box 3"]) await db.query("INSERT INTO boxes(nombre) VALUES ($1)", [b]);
   const [{ n: usuarios }] = await db.query("SELECT count(*)::int AS n FROM usuarios");
