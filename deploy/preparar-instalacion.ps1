@@ -40,7 +40,7 @@ if ($op -eq "2") {
   & $crearEnv; exit 0
 }
 
-& $crearEnv
+& $crearEnv -Conservando
 & (Join-Path $PSScriptRoot "sincronizar-clave-bd.ps1")
 if ($LASTEXITCODE -ne 0) { exit 1 }
 # Las claves nuevas de Sandra y profesional no aplican: los usuarios ya existen en la base conservada.

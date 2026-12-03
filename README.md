@@ -78,3 +78,8 @@ Flujo de trabajo y convenciones: [CONTRIBUTING.md](CONTRIBUTING.md).
 2. En Vercel: *Add New → Project*, importe este repositorio (la raíz del repo, no una subcarpeta).
 3. En *Environment Variables* defina: `DATABASE_URL`, `JWT_SECRET` (cualquier texto largo y aleatorio), `ADMIN_PASSWORD`, `PROFESIONAL_PASSWORD`, `COOKIE_SECURE=true` y `PG_POOL_MAX=3`.
 4. Deploy. La primera vez, Sandra debe cambiar su clave al ingresar. Los datos quedan en la base externa (el disco de Vercel no persiste).
+
+## Datos de prueba
+
+- Al instalar con `iniciar-docker.bat` se pregunta si se cargan datos de prueba (pacientes, agenda y ventas de ejemplo) o si el sistema queda vacío.
+- Si ya instaló y quedó vacío, ejecute `cargar-demo.bat`: los carga solo si no hay pacientes y no toca las claves existentes.

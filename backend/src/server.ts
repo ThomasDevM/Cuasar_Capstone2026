@@ -8,7 +8,7 @@ import { ejecutarTareas } from "./tareas.js";
 async function main() {
   const db = await createDb(config.databaseUrl ? { url: config.databaseUrl } : { dataDir: config.dataDir });
   await seedBase(db);
-  if (config.seedDemo) await seedDemo(db);
+  if (config.seedDemo) await seedDemo(db).catch((e) => console.error("[demo] No se pudieron cargar los datos de prueba:", e.message));
   const app = createApp(db);
   const server = app.listen(config.port, () => {
     console.log(`Deva · Sistema de Gestión listo en http://localhost:${config.port}  (base de datos: ${db.kind === "pg" ? "PostgreSQL" : "embebida PGlite"})`);
