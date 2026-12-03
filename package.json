@@ -1,0 +1,6 @@
+{
+  "name": "deva-sistema",
+  "private": true,
+  "type": "module",
+  "description": "Raíz del repositorio: backend/ (API), frontend/ (React) y api/ (función serverless para Vercel)"
+}

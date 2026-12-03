@@ -16,7 +16,7 @@ export async function createDb(opts: { url?: string; dataDir?: string; memory?: 
   let db: Db;
   if (opts.url) {
     pg.types.setTypeParser(20, (v) => parseInt(v, 10)); // bigint -> number
-    const pool = new pg.Pool({ connectionString: opts.url, max: 10 });
+    const pool = new pg.Pool({ connectionString: opts.url, max: Number(process.env.PG_POOL_MAX || 10) });
     db = {
       kind: "pg",
       query: async (sql, params) => (await pool.query(sql, params)).rows,

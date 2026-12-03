@@ -11,17 +11,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* Barra superior */
 .topbar { background: var(--mauve); color: #fff; font-size: .75rem; padding: 6px 24px; display: flex; justify-content: space-between; gap: 12px; letter-spacing: .04em; }
 .nav { background: #fff; border-bottom: 1px solid var(--borde); padding: 10px 24px; display: flex; align-items: center; gap: 24px; flex-wrap: wrap; position: sticky; top: 0; z-index: 20; }
-<<<<<<< HEAD
 .logo { display: flex; align-items: center; } .logo img { height: 46px; width: auto; display: block; } .logo:hover { text-decoration: none; opacity: .85; }
 .sin-opciones { display: block; margin-top: 4px; font-size: .78rem; color: var(--gris); text-transform: none; letter-spacing: 0; font-weight: 400; }
-=======
-<<<<<<< HEAD
-.logo { display: flex; align-items: center; } .logo img { height: 46px; width: auto; display: block; } .logo:hover { text-decoration: none; opacity: .85; }
-.sin-opciones { display: block; margin-top: 4px; font-size: .78rem; color: var(--gris); text-transform: none; letter-spacing: 0; font-weight: 400; }
-=======
-.logo h2 { margin: 0; font-size: 1.5rem; line-height: 1; } .logo span { font-size: .6rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gris); }
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 .nav-links { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
 .nav-links a { padding: 8px 12px; border-radius: 6px; font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--gris); }
 .nav-links a:hover { background: var(--light); text-decoration: none; } .nav-links a.activo { color: var(--mauve); background: var(--light); }
@@ -45,15 +36,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .campo > span { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); font-weight: 600; }
 input[type=text], input[type=password], input[type=email], input[type=tel], input[type=number], input[type=date], input[type=time], input[type=month], input[type=search], select, textarea {
   border: 1px solid #D8CCD3; border-radius: 6px; padding: 9px 11px; background: #fff; width: 100%; }
-<<<<<<< HEAD
 input:focus, select:focus, textarea:focus { outline: 2px solid var(--light2); border-color: var(--accent); }
-=======
-<<<<<<< HEAD
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--light2); border-color: var(--accent); }
-=======
-input:focus, select:focus, textarea:focus { outline: 2px solid var(--light2); border-color: var(--mauve); }
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 .checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
 .check { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 6px; cursor: pointer; }
 .check input { width: auto; }
@@ -119,15 +102,7 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; } tr.tot
 /* Login */
 .login-fondo { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #F8F3F5 0%, #EDE1F3 100%); padding: 20px; }
 .login { background: #fff; border-radius: 14px; padding: 40px 38px 30px; width: 100%; max-width: 410px; box-shadow: 0 18px 50px rgba(91,42,111,.18); text-align: center; }
-<<<<<<< HEAD
 .login h1 { margin: 0 0 26px; line-height: 1; } .login-logo img { width: 100%; max-width: 280px; height: auto; }
-=======
-<<<<<<< HEAD
-.login h1 { margin: 0 0 26px; line-height: 1; } .login-logo img { width: 100%; max-width: 280px; height: auto; }
-=======
-.login h1 { font-size: 3rem; margin: 0; line-height: 1; } .login .sub { letter-spacing: .3em; text-transform: uppercase; font-size: .7rem; color: var(--gris); margin: 4px 0 26px; }
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 .login form { text-align: left; display: grid; gap: 14px; } .login .btn { width: 100%; margin-top: 6px; } .login small { display: block; text-align: center; color: var(--gris); margin-top: 18px; }
 @media print { .nav, .topbar, .btn, .btn-sec { display: none !important; } }
 
@@ -177,10 +152,6 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; } tr.tot
   .topbar { font-size: .68rem; padding: 5px 14px; }
   .contenedor { padding: 16px 14px 50px; }
 }
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 
 /* Campos con prefijo fijo: celular (+56) y montos ($) */
 .prefijo { display: flex; align-items: stretch; }
@@ -204,8 +175,3 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; } tr.tot
 .campo.con-error input, .campo.con-error .prefijo > span { border-color: var(--error) !important; }
 .campo.con-error .prefijo:focus-within, .campo.con-error input:focus { box-shadow: 0 0 0 2px rgba(197, 48, 48, .15); outline: none; }
 .error-campo { display: block; margin-top: 4px; font-size: .78rem; color: var(--error); text-transform: none; letter-spacing: 0; font-weight: 500; }
-<<<<<<< HEAD
-=======
-=======
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80

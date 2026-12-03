@@ -5,10 +5,7 @@
 docs
 prototype
 *.md
-<<<<<<< HEAD
 respaldos
 .env
 CLAVE-RESPALDOS.txt
 CLAVES-INICIALES.txt
-=======
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80

@@ -1,18 +1,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../auth";
-<<<<<<< HEAD
 import { addDays, api, ApiError, clp, ESTADOS, fechaCorta, fechaLarga, horarioDelDia, hoyStr, qs } from "../api";
 import { Alerta, Campo, Modal, SinOpciones, Vacio, opcionInicial, useData, useToast } from "../ui";
-=======
-<<<<<<< HEAD
-import { addDays, api, ApiError, clp, ESTADOS, fechaCorta, fechaLarga, horarioDelDia, hoyStr, qs } from "../api";
-import { Alerta, Campo, Modal, SinOpciones, Vacio, opcionInicial, useData, useToast } from "../ui";
-=======
-import { addDays, api, ApiError, clp, ESTADOS, fechaCorta, fechaLarga, hoyStr, qs } from "../api";
-import { Alerta, Campo, Modal, Vacio, useData, useToast } from "../ui";
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 import { CobroModal, EvolucionModal, HistorialModal, SelectorBloques, SelectorPaciente } from "../forms";
 
 const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
@@ -36,15 +26,7 @@ function NuevaCita({ fecha, preset, onClose, onDone }: { fecha: string; preset?:
   const dur = srv?.duracion_min ?? 30;
   async function enviar(e: FormEvent) {
     e.preventDefault(); setError("");
-<<<<<<< HEAD
     if (!pac) return setError("Busque y seleccione al paciente (por RUN o nombre).");
-=======
-<<<<<<< HEAD
-    if (!pac) return setError("Busque y seleccione al paciente (por RUN o nombre).");
-=======
-    if (!pac) return setError("Busque y seleccione al paciente (por RUT o nombre).");
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     if (!f.hora) return setError("Elija uno de los horarios libres del profesional.");
     const body = { paciente_id: pac.id, servicio_id: Number(f.servicio_id), profesional_id: Number(f.profesional_id), box_id: Number(f.box_id), fecha: f.fecha, hora: f.hora, notas: f.notas || null };
     try {
@@ -54,24 +36,12 @@ function NuevaCita({ fecha, preset, onClose, onDone }: { fecha: string; preset?:
     } catch (err: any) { setError(err.message); }
   }
   const boxesVisibles = (boxes.data ?? []).filter((b) => b.activo && (libres.length === 0 || libres.includes(b.id)));
-<<<<<<< HEAD
   const admin = user!.rol === "ADMIN";
   const servsAct = servs.data && servs.data.filter((s) => s.activo), profsAct = profs.data && profs.data.filter((p) => p.activo);
-=======
-<<<<<<< HEAD
-  const admin = user!.rol === "ADMIN";
-  const servsAct = servs.data && servs.data.filter((s) => s.activo), profsAct = profs.data && profs.data.filter((p) => p.activo);
-=======
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   return (
     <Modal titulo="Nueva cita" onClose={onClose} ancho={680}>
       <form onSubmit={enviar} className="form-rejilla">
         <div className="campo ancho"><Alerta>{error}</Alerta></div>
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
         <div className="campo ancho"><span style={ROT}>Paciente (buscar por RUN o nombre)</span><SelectorPaciente value={pac} onChange={setPaciente} /></div>
         <p className="campo ancho" style={{ margin: 0, fontSize: ".8rem" }}>¿Paciente nuevo? <Link to="/pacientes/nuevo">Crear ficha de ingreso</Link></p>
         <Campo label="Tratamiento" ancho>
@@ -86,22 +56,6 @@ function NuevaCita({ fecha, preset, onClose, onDone }: { fecha: string; preset?:
           <SelectorBloques fecha={f.fecha} profesionalId={f.profesional_id} duracion={dur} pacienteId={pac?.id} hora={f.hora} onChange={(h, b) => { set("hora", h); setLibres(b); if (b.length && !b.includes(Number(f.box_id))) set("box_id", String(b[0])); }} /></div>
         <Campo label="Box"><select value={f.box_id} onChange={(e) => set("box_id", e.target.value)} required disabled={boxes.data !== null && boxesVisibles.length === 0}><option value="">{opcionInicial(boxes.data && boxesVisibles, "No hay boxes disponibles")}</option>{boxesVisibles.map((b) => <option key={b.id} value={b.id}>{b.nombre}</option>)}</select>
           {boxes.data !== null && boxesVisibles.length === 0 && admin && <SinOpciones>Actívelos en <Link to="/admin?tab=boxes">Administración → Boxes</Link>.</SinOpciones>}</Campo>
-<<<<<<< HEAD
-=======
-=======
-        <div className="campo ancho"><span style={ROT}>Paciente (buscar por RUT o nombre)</span><SelectorPaciente value={pac} onChange={setPaciente} /></div>
-        <p className="campo ancho" style={{ margin: 0, fontSize: ".8rem" }}>¿Paciente nuevo? <Link to="/pacientes/nuevo">Crear ficha de ingreso</Link></p>
-        <Campo label="Tratamiento" ancho>
-          <select value={f.servicio_id} onChange={(e) => set("servicio_id", e.target.value)} required><option value="">Seleccione…</option>{(servs.data ?? []).filter((s) => s.activo).map((s) => <option key={s.id} value={s.id}>{s.nombre} · {clp(s.precio)} · {s.duracion_min} min{s.sesiones > 1 ? ` · ${s.sesiones} sesiones` : ""}</option>)}</select>
-        </Campo>
-        {srv && srv.sesiones > 1 && <div className="campo ancho"><Alerta tipo="info">Este tratamiento es por plan de {srv.sesiones} sesiones. Se usará el plan activo del paciente o se creará uno nuevo (se puede ajustar en su ficha).</Alerta></div>}
-        <Campo label="¿Con qué profesional será la atención?"><select value={f.profesional_id} onChange={(e) => set("profesional_id", e.target.value)} required disabled={user!.rol === "PROFESIONAL"}><option value="">Seleccione…</option>{(profs.data ?? []).filter((p) => p.activo).map((p) => <option key={p.id} value={p.id}>{p.nombre}{p.especialidad ? ` · ${p.especialidad}` : ""}</option>)}</select></Campo>
-        <Campo label="Fecha"><input type="date" value={f.fecha} onChange={(e) => set("fecha", e.target.value)} required /></Campo>
-        <div className="campo ancho"><span style={ROT}>Horario (bloques de 30 minutos)</span>
-          <SelectorBloques fecha={f.fecha} profesionalId={f.profesional_id} duracion={dur} pacienteId={pac?.id} hora={f.hora} onChange={(h, b) => { set("hora", h); setLibres(b); if (b.length && !b.includes(Number(f.box_id))) set("box_id", String(b[0])); }} /></div>
-        <Campo label="Box"><select value={f.box_id} onChange={(e) => set("box_id", e.target.value)} required><option value="">Seleccione…</option>{boxesVisibles.map((b) => <option key={b.id} value={b.id}>{b.nombre}</option>)}</select></Campo>
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
         <Campo label="Notas (opcional)"><input type="text" value={f.notas} onChange={(e) => set("notas", e.target.value)} /></Campo>
         <div className="campo ancho acciones"><button className="btn">Agendar</button><button type="button" className="btn-sec" onClick={onClose}>Cancelar</button></div>
       </form>
@@ -155,24 +109,12 @@ function EditarCita({ cita, onClose, onDone }: { cita: any; onClose(): void; onD
 }
 
 /** Vista del día con una columna por profesional y filas de 30 minutos. */
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 function GrillaProfesionales({ fecha, citas, profs, onNueva, onEditar }: { fecha: string; citas: any[]; profs: any[]; onNueva(profId: number, hora: string): void; onEditar(c: any): void }) {
   const cfg = useData(() => api.get<Record<string, string>>("/config"), []);
   if (!cfg.data) return null;
   const hd = horarioDelDia(cfg.data, fecha);
   if (!hd) return <Vacio>El centro no atiende este día.</Vacio>;
   const [h0, h1] = [hd.desde, hd.hasta].map((h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3)));
-<<<<<<< HEAD
-=======
-=======
-function GrillaProfesionales({ citas, profs, onNueva, onEditar }: { citas: any[]; profs: any[]; onNueva(profId: number, hora: string): void; onEditar(c: any): void }) {
-  const cfg = useData(() => api.get<Record<string, string>>("/config"), []);
-  const [h0, h1] = [cfg.data?.horario_inicio ?? "09:00", cfg.data?.horario_fin ?? "19:00"].map((h) => Number(h.slice(0, 2)) * 60 + Number(h.slice(3)));
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   const filas: number[] = []; for (let m = h0; m < h1; m += 30) filas.push(m);
   const vivas = citas.filter((c) => c.estado !== "CANCELADA" && c.estado !== "INASISTENCIA");
   if (!profs.length) return <Vacio>No hay profesionales activos.</Vacio>;
@@ -233,15 +175,7 @@ export default function Agenda() {
 
       {vista === "profesionales" && <>
         <p style={{ color: "var(--gris)", marginTop: 0, fontSize: ".85rem" }}>Cada columna es un profesional y cada fila un bloque de 30 minutos. Haga clic en un bloque libre para agendar o en una cita para editarla.</p>
-<<<<<<< HEAD
         <GrillaProfesionales fecha={fecha} citas={lista} profs={activos} onNueva={(profesional_id, hora) => setNueva({ profesional_id, hora })} onEditar={setEditar} /></>}
-=======
-<<<<<<< HEAD
-        <GrillaProfesionales fecha={fecha} citas={lista} profs={activos} onNueva={(profesional_id, hora) => setNueva({ profesional_id, hora })} onEditar={setEditar} /></>}
-=======
-        <GrillaProfesionales citas={lista} profs={activos} onNueva={(profesional_id, hora) => setNueva({ profesional_id, hora })} onEditar={setEditar} /></>}
->>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 
       {vista === "semana" && (
         <div className="semana">{Array.from({ length: 7 }, (_, i) => addDays(desde, i)).map((d, i) => {

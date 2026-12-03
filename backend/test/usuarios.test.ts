@@ -17,15 +17,11 @@ beforeAll(async () => {
   const { createDb } = await import("../src/db.js"); const { createApp } = await import("../src/app.js"); ({ seedBase } = await import("../src/seed.js"));
   db = await createDb(process.env.TEST_DATABASE_URL ? { url: process.env.TEST_DATABASE_URL.replace(/\/(\w+)$/, "/$1_d") } : { memory: true });
   await seedBase(db); app = createApp(db);
-<<<<<<< HEAD
   const s = await login("sandra", "Admin-Inicial-1"); admin = s.a;
   // La clave inicial es común a todas las instalaciones: Sandra también debe cambiarla antes de usar el sistema.
   expect(s.r.body.debe_cambiar_clave).toBe(true);
   expect((await admin.get("/api/v1/usuarios")).body.code).toBe("CAMBIAR_CLAVE");
   expect((await admin.post("/api/v1/auth/password").send({ actual: "Admin-Inicial-1", nueva: "Admin-Nueva-2026" })).status).toBe(200);
-=======
-  admin = (await login("sandra", "Admin-Inicial-1")).a;
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 });
 afterAll(async () => { await db.close(); });
 

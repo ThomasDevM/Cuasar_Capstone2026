@@ -22,28 +22,18 @@ Docker es un programa que ejecuta el sistema y su base de datos en un «contened
 3. **Inicie el sistema.** Haga doble clic en **`iniciar-docker.bat`**.
    - La primera vez crea las claves de seguridad automáticamente, construye el sistema y lo inicia. **Demora entre 5 y 10 minutos**; no cierre la ventana negra.
    - Cuando termina, se abre el navegador en <http://localhost:3000>.
-<<<<<<< HEAD
 4. **Ingrese.** En toda instalación nueva las claves iniciales son las mismas (también están en **`CLAVES-INICIALES.txt`**). **El sistema obliga a cambiarlas en el primer ingreso:**
 
    | Persona | Usuario | Clave inicial | Perfil |
    |---|---|---|---|
    | Sandra | `sandra` | `Deva2026!` | Dirección: acceso completo (crea usuarios, cambia claves, porcentajes y precios); debe cambiar su clave al ingresar |
    | Profesional predeterminado | `profesional` | `Deva2026!` | Profesional: sin permisos de administración; debe cambiar su clave al ingresar |
-=======
-4. **Ingrese.** Las claves iniciales están en el archivo **`CLAVES-INICIALES.txt`** (en la misma carpeta):
-
-   | Persona | Usuario | Perfil |
-   |---|---|---|
-   | Sandra | `sandra` | Dirección: acceso completo (crea usuarios, cambia claves, porcentajes y precios) |
-   | Profesional predeterminado | `profesional` | Profesional: sin permisos de administración; debe cambiar su clave al ingresar |
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 
 5. **Haga la configuración inicial**
 6. **Guarde `CLAVES-INICIALES.txt` en un lugar seguro** (y bórrelo del computador cuando ya haya cambiado las claves).
 
 **Uso diario:** abra Docker Desktop y entre a <http://localhost:3000>. El sistema vuelve a iniciar solo cuando se prende el computador (queda configurado para reiniciarse). Para detenerlo use `detener-docker.bat`; para volver a iniciarlo, `iniciar-docker.bat`. **Los datos se conservan** al detener o reiniciar.
 
-<<<<<<< HEAD
 **Actualizar a una versión nueva (sin perder datos):**
 - Detenga el sistema con `detener-docker.bat`.
 - Copie los archivos nuevos **encima** de la carpeta actual, **sin borrar `.env`**: ese archivo guarda la clave de la base de datos.
@@ -58,8 +48,6 @@ Docker es un programa que ejecuta el sistema y su base de datos en un «contened
 - Respaldo inmediato: `respaldar-ahora.bat`. Restaurar: `restaurar-respaldo.bat` (pide confirmación y antes respalda lo actual).
 - Recomendado: en `.env`, `RESPALDO_CARPETA` apuntando a un disco externo o a una carpeta sincronizada con la nube, para que el respaldo sobreviva si el computador se daña.
 
-=======
->>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 
 ## 2. Primeros pasos después de instalar (Sandra)
 
@@ -83,3 +71,10 @@ Docker es un programa que ejecuta el sistema y su base de datos en un «contened
 | `docs/` | Documentación del proyecto (Scrum, arquitectura, despliegue, guion de demostración) |
 
 Flujo de trabajo y convenciones: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Publicar en Vercel (demo)
+
+1. Cree una base PostgreSQL externa (por ejemplo Neon, gratis) y copie su cadena de conexión.
+2. En Vercel: *Add New → Project*, importe este repositorio (la raíz del repo, no una subcarpeta).
+3. En *Environment Variables* defina: `DATABASE_URL`, `JWT_SECRET` (cualquier texto largo y aleatorio), `ADMIN_PASSWORD`, `PROFESIONAL_PASSWORD`, `COOKIE_SECURE=true` y `PG_POOL_MAX=3`.
+4. Deploy. La primera vez, Sandra debe cambiar su clave al ingresar. Los datos quedan en la base externa (el disco de Vercel no persiste).
