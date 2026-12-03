@@ -1,7 +1,15 @@
 import { Router } from "express";
 import { z } from "zod";
 import type { Db, Queryable } from "../db.js";
+<<<<<<< HEAD
 import { HttpError, audit, esViolacionUnica, fechaSchema, horaSchema, horarioDelDia, minutos, parse, idParam, porcentajeAplicable, validarHorario } from "../util.js";
+=======
+<<<<<<< HEAD
+import { HttpError, audit, esViolacionUnica, fechaSchema, horaSchema, horarioDelDia, minutos, parse, idParam, porcentajeAplicable, validarHorario } from "../util.js";
+=======
+import { HttpError, audit, esViolacionUnica, fechaSchema, horaSchema, minutos, parse, idParam, porcentajeAplicable } from "../util.js";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 import { avisarEnSegundoPlano, leerAjustes } from "../correo.js";
 
 const ESTADOS = ["AGENDADA", "CONFIRMADA", "REALIZADA", "CANCELADA", "INASISTENCIA"] as const;
@@ -72,9 +80,19 @@ export function citaRoutes(db: Db) {
   r.get("/citas/disponibilidad", async (req, res) => {
     const f = parse(z.object({ fecha: fechaSchema, profesional_id: z.coerce.number().int(), duracion_min: z.coerce.number().int().min(30).max(240).default(30), paciente_id: z.coerce.number().int().optional(), excluir: z.coerce.number().int().optional() }), req.query);
     if (f.duracion_min % 30 !== 0) throw new HttpError(400, "La duración debe ser múltiplo de 30 minutos");
+<<<<<<< HEAD
     const aj = await leerAjustes(db), h = horarioDelDia(aj, f.fecha);
     if (!h) { res.json({ fecha: f.fecha, cerrado: true, slots: [] }); return; }
     const { desde, hasta } = h;
+=======
+<<<<<<< HEAD
+    const aj = await leerAjustes(db), h = horarioDelDia(aj, f.fecha);
+    if (!h) { res.json({ fecha: f.fecha, cerrado: true, slots: [] }); return; }
+    const { desde, hasta } = h;
+=======
+    const aj = await leerAjustes(db), desde = minutos(aj.horario_inicio || "09:00"), hasta = minutos(aj.horario_fin || "19:00");
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     const [dia, boxes] = await Promise.all([
       db.query("SELECT profesional_id, box_id, paciente_id, inicio_min, fin_min FROM citas WHERE fecha=$1 AND estado NOT IN ('CANCELADA','INASISTENCIA') AND ($2::int IS NULL OR id <> $2)", [f.fecha, f.excluir ?? null]),
       db.query("SELECT id FROM boxes WHERE activo ORDER BY nombre"),
@@ -88,7 +106,15 @@ export function citaRoutes(db: Db) {
       const hora = `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
       slots.push({ hora, libre: !prof && !pac && boxes_libres.length > 0, motivo: prof ? "profesional ocupado" : pac ? "paciente con otra cita" : boxes_libres.length ? null : "sin box libre", boxes_libres });
     }
+<<<<<<< HEAD
     res.json({ fecha: f.fecha, cerrado: false, slots });
+=======
+<<<<<<< HEAD
+    res.json({ fecha: f.fecha, cerrado: false, slots });
+=======
+    res.json({ fecha: f.fecha, inicio: aj.horario_inicio || "09:00", fin: aj.horario_fin || "19:00", slots });
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   });
 
   r.post("/citas", async (req, res) => {
@@ -98,7 +124,15 @@ export function citaRoutes(db: Db) {
       plan_id: z.number().int().nullish(), forzar: z.boolean().optional(), notas: z.string().max(1000).nullish(),
     }), req.body);
     if (req.user!.rol === "PROFESIONAL" && req.user!.profesionalId !== d.profesional_id) throw new HttpError(403, "Solo puede agendar en su propia agenda");
+<<<<<<< HEAD
     const ini = minutos(d.hora), aj = await leerAjustes(db);
+=======
+<<<<<<< HEAD
+    const ini = minutos(d.hora), aj = await leerAjustes(db);
+=======
+    const ini = minutos(d.hora);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     try {
       const id = await db.tx(async (t) => {
         const [[pac], [srv], [prof], [box]] = await Promise.all([
@@ -111,7 +145,14 @@ export function citaRoutes(db: Db) {
         if (!prof) throw new HttpError(400, "Profesional no válido"); if (!box) throw new HttpError(400, "Box no válido");
         const dur = d.duracion_min ?? srv.duracion_min, fin = ini + dur;
         validarBloque(d.hora, dur);
+<<<<<<< HEAD
         validarHorario(aj, d.fecha, ini, fin);
+=======
+<<<<<<< HEAD
+        validarHorario(aj, d.fecha, ini, fin);
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
         await validarDisponibilidad(t, { fecha: d.fecha, ini, fin, profesional_id: d.profesional_id, box_id: d.box_id, paciente_id: d.paciente_id });
 
         const { planId, nro } = await asignarPlan(t, { paciente_id: d.paciente_id, servicio: srv, plan_id: d.plan_id, forzar: d.forzar });
@@ -153,7 +194,14 @@ export function citaRoutes(db: Db) {
     }
     const n = { fecha: d.fecha ?? c.fecha, hora: d.hora ?? c.hora, box_id: d.box_id ?? c.box_id, profesional_id: d.profesional_id ?? c.profesional_id, servicio_id: d.servicio_id ?? c.servicio_id, dur: d.duracion_min ?? c.fin_min - c.inicio_min };
     const cambiaServicio = n.servicio_id !== c.servicio_id;
+<<<<<<< HEAD
     const aj = await leerAjustes(db);
+=======
+<<<<<<< HEAD
+    const aj = await leerAjustes(db);
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     try {
       await db.tx(async (t) => {
         let srvNuevo: any = null;
@@ -166,8 +214,16 @@ export function citaRoutes(db: Db) {
         }
         const ini = minutos(n.hora), fin = ini + n.dur;
         if (cambiaAgenda) validarBloque(n.hora, n.dur);
+<<<<<<< HEAD
         // Solo si cambia el momento o la duración: editar notas o box de una cita antigua no debe fallar.
         if (n.fecha !== c.fecha || n.hora !== c.hora || ini !== c.inicio_min || fin !== c.fin_min) validarHorario(aj, n.fecha, ini, fin);
+=======
+<<<<<<< HEAD
+        // Solo si cambia el momento o la duración: editar notas o box de una cita antigua no debe fallar.
+        if (n.fecha !== c.fecha || n.hora !== c.hora || ini !== c.inicio_min || fin !== c.fin_min) validarHorario(aj, n.fecha, ini, fin);
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
         const [prof] = await t.query("SELECT * FROM profesionales WHERE id=$1 AND activo", [n.profesional_id]);
         if (!prof) throw new HttpError(400, "Profesional no válido");
         const [box] = await t.query("SELECT id FROM boxes WHERE id=$1 AND activo", [n.box_id]);

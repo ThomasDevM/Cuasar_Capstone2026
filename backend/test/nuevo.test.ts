@@ -22,8 +22,16 @@ beforeAll(async () => {
   db = await createDb(process.env.TEST_DATABASE_URL ? { url: process.env.TEST_DATABASE_URL.replace(/\/(\w+)$/, "/$1_c") } : { memory: true });
   await seedBase(db); await seedDemo(db); app = createApp(db);
   admin = await login("sandra"); fran = await login("fmunoz");
+<<<<<<< HEAD
   // Estas pruebas no tratan del horario: se abre la agenda todo el día (el horario real se prueba en nuevo.test.ts).
   await admin.put("/api/v1/config").send({ horario_inicio: "00:00", horario_fin: "23:30", horario_fin_sabado: "23:30", atiende_domingo: "true" });
+=======
+<<<<<<< HEAD
+  // Estas pruebas no tratan del horario: se abre la agenda todo el día (el horario real se prueba en nuevo.test.ts).
+  await admin.put("/api/v1/config").send({ horario_inicio: "00:00", horario_fin: "23:30", horario_fin_sabado: "23:30", atiende_domingo: "true" });
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   smtp = new SMTPServer({ authOptional: true, disabledCommands: ["STARTTLS"], onData(stream, _s, cb) { simpleParser(stream).then((m) => { correos.push(m); cb(); }).catch(cb); } });
   await new Promise<void>((r) => smtp.listen(0, "127.0.0.1", () => r())); puerto = (smtp.server.address() as any).port;
   const g = async (x: string) => (await admin.get(`/api/v1/${x}`)).body;
@@ -52,7 +60,15 @@ describe("agenda en bloques de 30 minutos", () => {
   it("informa los bloques libres de un profesional", async () => {
     const d = (await admin.get(`/api/v1/citas/disponibilidad?fecha=${lejos()}&profesional_id=${ids.fran}`)).body;
     const por = (h: string) => d.slots.find((s: any) => s.hora === h);
+<<<<<<< HEAD
     expect(d.slots[0].hora).toBe("00:00"); expect(por("09:00").libre).toBe(false);   // agenda abierta todo el día en estas pruebas expect(por("09:30").libre).toBe(true);
+=======
+<<<<<<< HEAD
+    expect(d.slots[0].hora).toBe("00:00"); expect(por("09:00").libre).toBe(false);   // agenda abierta todo el día en estas pruebas expect(por("09:30").libre).toBe(true);
+=======
+    expect(d.slots[0].hora).toBe("09:00"); expect(por("09:00").libre).toBe(false); expect(por("09:30").libre).toBe(true);
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     expect(por("14:00").motivo).toBe("profesional ocupado"); expect(por("09:30").boxes_libres.length).toBeGreaterThan(0);
     expect(por("11:30").libre).toBe(false);   // el lipedema dura 60 min: 11:00-12:00
     const largo = (await admin.get(`/api/v1/citas/disponibilidad?fecha=${lejos()}&profesional_id=${ids.fran}&duracion_min=60`)).body;
@@ -136,14 +152,28 @@ describe("profesionales, cuentas y porcentajes", () => {
   });
 });
 
+<<<<<<< HEAD
 describe("buscador por RUN", () => {
   it("encuentra por RUN completo, con o sin puntos y guion, y parcial", async () => {
+=======
+<<<<<<< HEAD
+describe("buscador por RUN", () => {
+  it("encuentra por RUN completo, con o sin puntos y guion, y parcial", async () => {
+=======
+describe("buscador por RUT", () => {
+  it("encuentra por RUT completo, con o sin puntos y guion, y parcial", async () => {
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     for (const q of ["11.111.111-1", "11111111-1", "111111111", "1111111"]) expect((await admin.get(`/api/v1/pacientes?q=${encodeURIComponent(q)}`)).body.map((p: any) => p.nombre)).toContain("Camila Rojas");
     expect((await admin.get("/api/v1/pacientes?q=99999999")).body).toHaveLength(0);
     expect((await admin.get("/api/v1/pacientes?q=16.666.666-K")).body[0].nombre).toBe("Constanza Vega");
   });
 });
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 describe("celular chileno", () => {
   const ficha = (celular: string) => ({ nombre: "Paciente Celular", rut: "19.876.543-0", celular, antecedentes: [] });
   it("rechaza un celular que no es chileno o no empieza con 9", async () => {
@@ -196,6 +226,11 @@ describe("correo del paciente", () => {
   });
 });
 
+<<<<<<< HEAD
+=======
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 describe("informes y reporte semanal", () => {
   it("informa lo que se lleva cada persona en un rango de fechas", async () => {
     const g = (await admin.get(`/api/v1/informes/ganancias?desde=${hoy().slice(0, 8)}01&hasta=${hoy()}`)).body;

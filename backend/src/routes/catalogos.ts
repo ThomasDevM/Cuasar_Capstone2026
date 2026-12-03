@@ -172,7 +172,15 @@ export function catalogoRoutes(db: Db) {
   });
 
   /* ---- Configuración del centro ---- */
+<<<<<<< HEAD
   const CLAVES = ["nombre_centro", "enlace_encuesta", "mensaje_recordatorio", "texto_consentimiento", "version_consentimiento", "horario_inicio", "horario_fin", "horario_fin_sabado", "atiende_domingo", "hora_recordatorio", "email_avisos", "email_informe_semanal",
+=======
+<<<<<<< HEAD
+  const CLAVES = ["nombre_centro", "enlace_encuesta", "mensaje_recordatorio", "texto_consentimiento", "version_consentimiento", "horario_inicio", "horario_fin", "horario_fin_sabado", "atiende_domingo", "hora_recordatorio", "email_avisos", "email_informe_semanal",
+=======
+  const CLAVES = ["nombre_centro", "enlace_encuesta", "mensaje_recordatorio", "texto_consentimiento", "version_consentimiento", "horario_inicio", "horario_fin", "hora_recordatorio", "email_avisos", "email_informe_semanal",
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     "smtp_host", "smtp_port", "smtp_user", "smtp_pass", "smtp_from", "smtp_seguro"] as const;
   r.get("/config", async (req, res) => {
     const rows = await db.query("SELECT clave, valor FROM config");
@@ -187,8 +195,17 @@ export function catalogoRoutes(db: Db) {
       if (!(CLAVES as readonly string[]).includes(k)) throw new HttpError(400, `Clave de configuración no permitida: ${k}`);
       let v = v0.trim();
       if (k === "smtp_pass") { if (!v) continue; v = cifrar(v0); }                       // vacío = conservar la actual
+<<<<<<< HEAD
       if ((k === "horario_inicio" || k === "horario_fin" || (k === "horario_fin_sabado" && v !== "cerrado")) && !/^([01]\d|2[0-3]):[03]0$/.test(v)) throw new HttpError(400, "Los horarios deben estar en bloques de 30 minutos (HH:00 o HH:30)");
       if (k === "atiende_domingo" && v !== "true" && v !== "false") throw new HttpError(400, "atiende_domingo debe ser true o false");
+=======
+<<<<<<< HEAD
+      if ((k === "horario_inicio" || k === "horario_fin" || (k === "horario_fin_sabado" && v !== "cerrado")) && !/^([01]\d|2[0-3]):[03]0$/.test(v)) throw new HttpError(400, "Los horarios deben estar en bloques de 30 minutos (HH:00 o HH:30)");
+      if (k === "atiende_domingo" && v !== "true" && v !== "false") throw new HttpError(400, "atiende_domingo debe ser true o false");
+=======
+      if ((k === "horario_inicio" || k === "horario_fin") && !/^([01]\d|2[0-3]):[03]0$/.test(v)) throw new HttpError(400, "Los horarios deben estar en bloques de 30 minutos (HH:00 o HH:30)");
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
       if (k === "hora_recordatorio" && !(Number.isInteger(Number(v)) && Number(v) >= 0 && Number(v) <= 23)) throw new HttpError(400, "La hora del recordatorio debe estar entre 0 y 23");
       if (k === "email_informe_semanal" && v && !z.email().safeParse(v).success) throw new HttpError(400, "Correo para el informe semanal inválido");
       if (k === "smtp_port" && v && !(Number(v) > 0 && Number(v) < 65536)) throw new HttpError(400, "Puerto SMTP inválido");

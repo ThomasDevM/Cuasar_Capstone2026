@@ -11,6 +11,9 @@ backups/
 data/
 *.sql.gz
 CLAVES-INICIALES.txt
+<<<<<<< HEAD
 respaldos/
 *.dvb
 CLAVE-RESPALDOS.txt
+=======
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80

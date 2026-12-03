@@ -1,8 +1,20 @@
 import { useState, type FormEvent, type ReactNode } from "react";
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 import { useSearchParams } from "react-router-dom";
 import { api, clp, fechaHora } from "../api";
 import { useAuth } from "../auth";
 import { Alerta, Campo, Cargando, ClaveInput, Modal, MontoCLP, Pestanas, Vacio, useData, useToast } from "../ui";
+<<<<<<< HEAD
+=======
+=======
+import { api, clp, fechaHora } from "../api";
+import { useAuth } from "../auth";
+import { Alerta, Campo, Cargando, Modal, Pestanas, Vacio, useData, useToast } from "../ui";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 
 type Campo_ = { k: string; label: string; tipo?: string; opciones?: [string, string][]; ancho?: boolean; req?: boolean; ayuda?: string };
 
@@ -18,8 +30,16 @@ function FormModal({ titulo, campos, inicial, onSave, onClose, boton = "Guardar"
           <Campo key={c.k} label={c.label} ancho={c.ancho}>
             {c.opciones ? <select value={v[c.k] ?? ""} onChange={(e) => setV({ ...v, [c.k]: e.target.value })}>{c.opciones.map(([val, t]) => <option key={val} value={val}>{t}</option>)}</select>
               : c.tipo === "area" ? <textarea rows={4} value={v[c.k] ?? ""} onChange={(e) => setV({ ...v, [c.k]: e.target.value })} />
+<<<<<<< HEAD
               : c.tipo === "password" ? <ClaveInput value={v[c.k] ?? ""} required={c.req !== false} autoComplete="new-password" onChange={(p) => setV({ ...v, [c.k]: p })} />
               : c.tipo === "clp" ? <MontoCLP value={String(v[c.k] ?? "")} required={c.req !== false} onChange={(p) => setV({ ...v, [c.k]: p })} />
+=======
+<<<<<<< HEAD
+              : c.tipo === "password" ? <ClaveInput value={v[c.k] ?? ""} required={c.req !== false} autoComplete="new-password" onChange={(p) => setV({ ...v, [c.k]: p })} />
+              : c.tipo === "clp" ? <MontoCLP value={String(v[c.k] ?? "")} required={c.req !== false} onChange={(p) => setV({ ...v, [c.k]: p })} />
+=======
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
               : <input type={c.tipo ?? "text"} value={v[c.k] ?? ""} required={c.req !== false} onChange={(e) => setV({ ...v, [c.k]: e.target.value })} />}
             {c.ayuda && <small style={{ color: "var(--gris)" }}>{c.ayuda}</small>}
           </Campo>))}
@@ -84,14 +104,30 @@ function Profesionales() {
 
 function Servicios() {
   const toast = useToast(); const d = useData(() => api.get<any[]>("/servicios"), []); const [m, setM] = useState<any>(null), [precios, setPrecios] = useState<Record<number, string>>({});
+<<<<<<< HEAD
   const campos: Campo_[] = [{ k: "nombre", label: "Nombre del tratamiento", ancho: true }, { k: "precio", label: "Precio por sesión", tipo: "clp" }, { k: "sesiones", label: "N° de sesiones por defecto", tipo: "number" },
+=======
+<<<<<<< HEAD
+  const campos: Campo_[] = [{ k: "nombre", label: "Nombre del tratamiento", ancho: true }, { k: "precio", label: "Precio por sesión", tipo: "clp" }, { k: "sesiones", label: "N° de sesiones por defecto", tipo: "number" },
+=======
+  const campos: Campo_[] = [{ k: "nombre", label: "Nombre del tratamiento", ancho: true }, { k: "precio", label: "Precio por sesión ($)", tipo: "number" }, { k: "sesiones", label: "N° de sesiones por defecto", tipo: "number" },
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     { k: "duracion_min", label: "Duración de cada cita", opciones: [["30", "30 minutos"], ["60", "60 minutos"], ["90", "90 minutos"], ["120", "120 minutos"]] }, { k: "intervalo_mantencion_dias", label: "Mantención cada (días, opcional)", tipo: "number", req: false }];
   const guardar = async (v: any) => { const b = { nombre: v.nombre, precio: Number(v.precio), sesiones: Number(v.sesiones), duracion_min: Number(v.duracion_min), intervalo_mantencion_dias: v.intervalo_mantencion_dias ? Number(v.intervalo_mantencion_dias) : null }; if (v.id) await api.patch(`/servicios/${v.id}`, b); else await api.post("/servicios", b); toast("Guardado"); d.reload(); };
   async function nuevoPrecio(s: any) { try { await api.patch(`/servicios/${s.id}`, { precio: Number(precios[s.id]) }); toast(`Precio de ${s.nombre} actualizado`); setPrecios((x) => { const n = { ...x }; delete n[s.id]; return n; }); d.reload(); } catch (e: any) { toast(e.message, "error"); } }
   return <>
     <Cab titulo="Tratamientos" nota="Cree tratamientos y modifique sus precios. Un cambio de precio aplica a los cobros nuevos; los ya registrados no cambian y queda en la auditoría." onNuevo={() => setM({ precio: 30000, sesiones: 1, duracion_min: "30" })} boton="+ Nuevo tratamiento" />
     {!d.data ? <Cargando /> : <Tabla cab={["Tratamiento", "Precio por sesión", "Duración", "Sesiones", "Mantención", "Estado", ""]}>{d.data.map((s) => <tr key={s.id}><td><b>{s.nombre}</b></td>
+<<<<<<< HEAD
       <td className="acciones" style={{ flexWrap: "nowrap" }}><MontoCLP ancho={140} etiqueta={`Precio de ${s.nombre}`} value={String(precios[s.id] ?? s.precio)} onChange={(p) => setPrecios({ ...precios, [s.id]: p })} />{precios[s.id] !== undefined && Number(precios[s.id]) !== s.precio && <button className="btn chico" onClick={() => nuevoPrecio(s)}>Guardar</button>}</td>
+=======
+<<<<<<< HEAD
+      <td className="acciones" style={{ flexWrap: "nowrap" }}><MontoCLP ancho={140} etiqueta={`Precio de ${s.nombre}`} value={String(precios[s.id] ?? s.precio)} onChange={(p) => setPrecios({ ...precios, [s.id]: p })} />{precios[s.id] !== undefined && Number(precios[s.id]) !== s.precio && <button className="btn chico" onClick={() => nuevoPrecio(s)}>Guardar</button>}</td>
+=======
+      <td className="acciones" style={{ flexWrap: "nowrap" }}><input type="number" min={0} style={{ width: 110 }} aria-label={`Precio de ${s.nombre}`} value={precios[s.id] ?? s.precio} onChange={(e) => setPrecios({ ...precios, [s.id]: e.target.value })} />{precios[s.id] !== undefined && Number(precios[s.id]) !== s.precio && <button className="btn chico" onClick={() => nuevoPrecio(s)}>Guardar</button>}</td>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
       <td>{s.duracion_min} min</td><td>{s.sesiones}</td><td>{s.intervalo_mantencion_dias ? `cada ${s.intervalo_mantencion_dias} días` : "—"}</td><td><Estado activo={s.activo} /></td>
       <td className="acciones"><button className="btn-sec chico" onClick={() => setM({ ...s, duracion_min: String(s.duracion_min) })}>Editar</button><button className="btn-sec chico" onClick={async () => { await api.patch(`/servicios/${s.id}`, { activo: !s.activo }); d.reload(); }}>{s.activo ? "Desactivar" : "Activar"}</button></td></tr>)}</Tabla>}
     {m && <FormModal titulo={m.id ? "Editar tratamiento" : "Nuevo tratamiento"} campos={campos} inicial={m} onSave={guardar} onClose={() => setM(null)} />}
@@ -158,15 +194,33 @@ function Configuracion() {
       <Campo label="Nombre del centro"><input type="text" value={v.nombre_centro ?? ""} onChange={(e) => set("nombre_centro", e.target.value)} /></Campo>
       <Campo label="Enlace de la encuesta de satisfacción"><input type="text" value={v.enlace_encuesta ?? ""} onChange={(e) => set("enlace_encuesta", e.target.value)} placeholder="https://forms.gle/…" /></Campo>
       <Campo label="La agenda comienza a las"><select value={v.horario_inicio ?? "09:00"} onChange={(e) => set("horario_inicio", e.target.value)}>{horas.map((h) => <option key={h}>{h}</option>)}</select></Campo>
+<<<<<<< HEAD
       <Campo label="Lunes a viernes termina a las"><select value={v.horario_fin ?? "20:00"} onChange={(e) => set("horario_fin", e.target.value)}>{horas.map((h) => <option key={h}>{h}</option>)}</select></Campo>
       <Campo label="Sábados termina a las"><select value={v.horario_fin_sabado ?? "14:00"} onChange={(e) => set("horario_fin_sabado", e.target.value)}><option value="cerrado">No atiende los sábados</option>{horas.map((h) => <option key={h}>{h}</option>)}</select></Campo>
       <Campo label="Domingos"><select value={v.atiende_domingo ?? "false"} onChange={(e) => set("atiende_domingo", e.target.value)}><option value="false">Cerrado</option><option value="true">Atiende (mismo horario de lunes a viernes)</option></select></Campo></div></div>
+=======
+<<<<<<< HEAD
+      <Campo label="Lunes a viernes termina a las"><select value={v.horario_fin ?? "20:00"} onChange={(e) => set("horario_fin", e.target.value)}>{horas.map((h) => <option key={h}>{h}</option>)}</select></Campo>
+      <Campo label="Sábados termina a las"><select value={v.horario_fin_sabado ?? "14:00"} onChange={(e) => set("horario_fin_sabado", e.target.value)}><option value="cerrado">No atiende los sábados</option>{horas.map((h) => <option key={h}>{h}</option>)}</select></Campo>
+      <Campo label="Domingos"><select value={v.atiende_domingo ?? "false"} onChange={(e) => set("atiende_domingo", e.target.value)}><option value="false">Cerrado</option><option value="true">Atiende (mismo horario de lunes a viernes)</option></select></Campo></div></div>
+=======
+      <Campo label="La agenda termina a las"><select value={v.horario_fin ?? "19:00"} onChange={(e) => set("horario_fin", e.target.value)}>{horas.map((h) => <option key={h}>{h}</option>)}</select></Campo></div></div>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     <div className="tarjeta"><h3>Avisos automáticos por correo</h3>
       <p style={{ marginTop: 0, color: "var(--gris)" }}>Cuando el paciente tiene correo registrado, el sistema le envía solo: confirmación al agendar, aviso si se reprograma o cancela, y el recordatorio del día anterior.</p>
       <div className="form-rejilla">
         <Campo label="Avisos a pacientes"><select value={v.email_avisos ?? "true"} onChange={(e) => set("email_avisos", e.target.value)}><option value="true">Activados</option><option value="false">Desactivados</option></select></Campo>
         <Campo label="Enviar recordatorios del día siguiente desde las"><select value={v.hora_recordatorio ?? "18"} onChange={(e) => set("hora_recordatorio", e.target.value)}>{Array.from({ length: 24 }, (_, h) => <option key={h} value={h}>{String(h).padStart(2, "0")}:00</option>)}</select></Campo>
+<<<<<<< HEAD
         <Campo label="Enviar el reporte semanal los lunes a (correo, opcional)" ancho><input type="email" value={v.email_informe_semanal ?? ""} onChange={(e) => set("email_informe_semanal", e.target.value)} placeholder="sandra@sudominio.com" /></Campo>
+=======
+<<<<<<< HEAD
+        <Campo label="Enviar el reporte semanal los lunes a (correo, opcional)" ancho><input type="email" value={v.email_informe_semanal ?? ""} onChange={(e) => set("email_informe_semanal", e.target.value)} placeholder="sandra@sudominio.com" /></Campo>
+=======
+        <Campo label="Enviar el reporte semanal los lunes a (correo, opcional)" ancho><input type="email" value={v.email_informe_semanal ?? ""} onChange={(e) => set("email_informe_semanal", e.target.value)} placeholder="sandra@sudominio.cl" /></Campo>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
         <Campo label="Mensaje del recordatorio ({nombre} {fecha} {hora} {servicio} {profesional} {centro})" ancho><textarea rows={3} value={v.mensaje_recordatorio ?? ""} onChange={(e) => set("mensaje_recordatorio", e.target.value)} /></Campo></div></div>
     <div className="tarjeta"><h3>Cuenta de correo que envía los avisos</h3>
       <p style={{ marginTop: 0, color: "var(--gris)" }}>Use una cuenta del centro (por ejemplo Gmail con «contraseña de aplicación», o el correo de su dominio). La contraseña se guarda cifrada y no vuelve a mostrarse.</p>
@@ -175,7 +229,15 @@ function Configuracion() {
         <Campo label="Puerto"><input type="number" value={v.smtp_port ?? "587"} onChange={(e) => set("smtp_port", e.target.value)} /></Campo>
         <Campo label="Usuario (correo)"><input type="text" value={v.smtp_user ?? ""} onChange={(e) => set("smtp_user", e.target.value)} autoComplete="off" /></Campo>
         <Campo label={`Contraseña ${d.data.smtp_pass_configurada === "true" ? "(ya guardada; deje vacío para conservarla)" : ""}`}><input type="password" value={f.smtp_pass ?? ""} onChange={(e) => set("smtp_pass", e.target.value)} autoComplete="new-password" placeholder={d.data.smtp_pass_configurada === "true" ? "••••••••" : ""} /></Campo>
+<<<<<<< HEAD
         <Campo label="Nombre y correo del remitente" ancho><input type="text" value={v.smtp_from ?? ""} onChange={(e) => set("smtp_from", e.target.value)} placeholder="Deva Aesthetic House <avisos@sudominio.com>" /></Campo>
+=======
+<<<<<<< HEAD
+        <Campo label="Nombre y correo del remitente" ancho><input type="text" value={v.smtp_from ?? ""} onChange={(e) => set("smtp_from", e.target.value)} placeholder="Deva Aesthetic House <avisos@sudominio.com>" /></Campo>
+=======
+        <Campo label="Nombre y correo del remitente" ancho><input type="text" value={v.smtp_from ?? ""} onChange={(e) => set("smtp_from", e.target.value)} placeholder="Deva Aesthetic House <avisos@sudominio.cl>" /></Campo>
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
         <Campo label="Conexión segura (SSL, puerto 465)"><select value={v.smtp_seguro ?? "false"} onChange={(e) => set("smtp_seguro", e.target.value)}><option value="false">No (puerto 587)</option><option value="true">Sí (puerto 465)</option></select></Campo></div>
       <div className="acciones" style={{ marginTop: 14 }}><input type="email" placeholder="correo para la prueba" value={prueba} onChange={(e) => setPrueba(e.target.value)} style={{ maxWidth: 280 }} /><button type="button" className="btn-sec" disabled={!prueba || probando} onClick={probar}>{probando ? "Enviando…" : "Enviar correo de prueba"}</button></div>
       {res && <div style={{ marginTop: 10 }}><Alerta tipo={res.ok ? "ok" : "error"}>{res.ok ? "Correo enviado. Revise la bandeja (y spam) del destinatario." : `No se pudo enviar: ${res.error}`}</Alerta></div>}</div>
@@ -193,8 +255,17 @@ function Auditoria() {
 }
 
 export default function Admin() {
+<<<<<<< HEAD
   const [params] = useSearchParams();
   const [tab, setTab] = useState(params.get("tab") ?? "profesionales");
+=======
+<<<<<<< HEAD
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get("tab") ?? "profesionales");
+=======
+  const [tab, setTab] = useState("profesionales");
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   return <>
     <div className="pagina-cab"><h2>Administración</h2></div>
     <Pestanas activa={tab} onChange={setTab} items={[["profesionales", "Profesionales"], ["servicios", "Tratamientos"], ["enfermedades", "Enfermedades"], ["boxes", "Boxes"], ["usuarios", "Usuarios"], ["config", "Configuración y correo"], ["auditoria", "Auditoría"]]} />

@@ -3,15 +3,34 @@ import { z } from "zod";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import type { Db, Queryable } from "../db.js";
 import { soloAdmin } from "../auth.js";
+<<<<<<< HEAD
 import { HttpError, audit, celularSchema, emailValido, esViolacionUnica, fechaSchema, hoy, idParam, parse, rutSchema, limpiarRut } from "../util.js";
+=======
+<<<<<<< HEAD
+import { HttpError, audit, celularSchema, emailValido, esViolacionUnica, fechaSchema, hoy, idParam, parse, rutSchema, limpiarRut } from "../util.js";
+=======
+import { HttpError, audit, esViolacionUnica, fechaSchema, hoy, idParam, parse, rutSchema, limpiarRut } from "../util.js";
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
 
 const fichaSchema = z.object({
   nombre: z.string().min(2, "ingrese el nombre completo"),
   rut: rutSchema,
   edad: z.number().int().min(0).max(120).nullish(),
+<<<<<<< HEAD
   celular: celularSchema,
   // El correo se guarda sin espacios y en minúsculas para evitar duplicados por mayúsculas.
   email: z.preprocess((v) => (typeof v === "string" ? v.trim().toLowerCase() : v), z.union([z.literal(""), z.string().refine(emailValido, "correo inválido: revise el formato y la terminación (ej. nombre@correo.com)")]).nullish()),
+=======
+<<<<<<< HEAD
+  celular: celularSchema,
+  // El correo se guarda sin espacios y en minúsculas para evitar duplicados por mayúsculas.
+  email: z.preprocess((v) => (typeof v === "string" ? v.trim().toLowerCase() : v), z.union([z.literal(""), z.string().refine(emailValido, "correo inválido: revise el formato y la terminación (ej. nombre@correo.com)")]).nullish()),
+=======
+  celular: z.string().max(30).nullish(),
+  email: z.union([z.literal(""), z.email("correo inválido")]).nullish(),
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   motivo: z.string().max(2000).nullish(),
   antecedentes: z.array(z.string()).default([]),
   medicamentos: z.string().max(2000).nullish(),
@@ -65,7 +84,15 @@ export function pacienteRoutes(db: Db) {
         return p;
       });
       res.status(201).json({ id: out.id });
+<<<<<<< HEAD
     } catch (e) { if (esViolacionUnica(e)) throw new HttpError(409, "Ya existe un paciente con ese RUN"); throw e; }
+=======
+<<<<<<< HEAD
+    } catch (e) { if (esViolacionUnica(e)) throw new HttpError(409, "Ya existe un paciente con ese RUN"); throw e; }
+=======
+    } catch (e) { if (esViolacionUnica(e)) throw new HttpError(409, "Ya existe un paciente con ese RUT"); throw e; }
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   });
 
   r.get("/pacientes/:id", async (req, res) => {
@@ -102,7 +129,15 @@ export function pacienteRoutes(db: Db) {
         await audit(t, req, "EDITAR_FICHA", "paciente", id, id);
       });
       res.json({ ok: true });
+<<<<<<< HEAD
     } catch (e) { if (esViolacionUnica(e)) throw new HttpError(409, "Ya existe otro paciente con ese RUN"); throw e; }
+=======
+<<<<<<< HEAD
+    } catch (e) { if (esViolacionUnica(e)) throw new HttpError(409, "Ya existe otro paciente con ese RUN"); throw e; }
+=======
+    } catch (e) { if (esViolacionUnica(e)) throw new HttpError(409, "Ya existe otro paciente con ese RUT"); throw e; }
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
   });
 
   /* ---- Consentimiento informado digital ---- */
@@ -130,7 +165,15 @@ export function pacienteRoutes(db: Db) {
     const plum = rgb(0.357, 0.165, 0.435);
     page.drawText("Deva Aesthetic House", { x: 50, y: 790, size: 20, font: bold, color: plum });
     page.drawText("Consentimiento informado", { x: 50, y: 765, size: 13, font, color: rgb(0.3, 0.3, 0.3) });
+<<<<<<< HEAD
     const lineas = [`Paciente: ${c.nombre}`, `RUN: ${c.rut}`, `Tratamiento: ${c.tratamiento}`, `Fecha de firma: ${new Date(c.firmado_en).toLocaleString("es-CL", { timeZone: "America/Santiago" })}`, `Versión del texto: ${c.version_texto}`];
+=======
+<<<<<<< HEAD
+    const lineas = [`Paciente: ${c.nombre}`, `RUN: ${c.rut}`, `Tratamiento: ${c.tratamiento}`, `Fecha de firma: ${new Date(c.firmado_en).toLocaleString("es-CL", { timeZone: "America/Santiago" })}`, `Versión del texto: ${c.version_texto}`];
+=======
+    const lineas = [`Paciente: ${c.nombre}`, `RUT: ${c.rut}`, `Tratamiento: ${c.tratamiento}`, `Fecha de firma: ${new Date(c.firmado_en).toLocaleString("es-CL", { timeZone: "America/Santiago" })}`, `Versión del texto: ${c.version_texto}`];
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     lineas.forEach((l, i) => page.drawText(latin1(l), { x: 50, y: 725 - i * 18, size: 11, font }));
     // Texto con salto de línea simple por ancho
     let y = 610; const maxW = 495;
@@ -219,7 +262,15 @@ export function pacienteRoutes(db: Db) {
     };
     const fch = (f: string) => f.split("-").reverse().join("-");
     linea("Deva Aesthetic House - Historial clínico", { size: 16, b: true, gap: 6 });
+<<<<<<< HEAD
     linea(`Paciente: ${p.nombre}   RUN: ${p.rut}${p.edad ? `   Edad: ${p.edad}` : ""}`, { b: true });
+=======
+<<<<<<< HEAD
+    linea(`Paciente: ${p.nombre}   RUN: ${p.rut}${p.edad ? `   Edad: ${p.edad}` : ""}`, { b: true });
+=======
+    linea(`Paciente: ${p.nombre}   RUT: ${p.rut}${p.edad ? `   Edad: ${p.edad}` : ""}`, { b: true });
+>>>>>>> f5696ef1b817b1f8a864eb05e536ce0d12149e83
+>>>>>>> 21a3e54e1641d512fe48dfa3ac73d96c91a24b80
     linea(`Contacto: ${p.celular || "-"}  ${p.email || ""}`);
     linea(`Emitido: ${new Date().toLocaleString("es-CL", { timeZone: "America/Santiago" })} por ${req.user!.nombre}`, { gap: 8 });
     linea("Ficha clínica", { b: true, size: 12 });
